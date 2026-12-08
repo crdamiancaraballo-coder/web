@@ -994,7 +994,9 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
 @media(min-width:481px){.hero-btns{display:inline-grid!important;grid-template-columns:1fr 1fr}.hero-btns .btn{justify-content:center}}
 
 #consultas{padding:clamp(64px,8vw,104px) 0;background:#fff}
-.cq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:760px;margin:44px auto 0}
+.cq-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin-top:52px}
+.cq-grid .cq-card{flex:0 1 calc((100% - 44px)/3)}
+@media(max-width:1024px){.cq-grid .cq-card{flex-basis:calc((100% - 22px)/2)}}@media(max-width:768px){.cq-grid .cq-card{flex-basis:100%}}
 .cq-card{display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:26px 28px;text-decoration:none;transition:border-color .25s}
 .cq-card:hover{border-color:var(--navy)}
 .cq-k{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);opacity:.7}
@@ -1014,11 +1016,12 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
 .hero-img-inner img{transform:none!important;animation:none!important}
 @media(min-width:1025px){.hero-img-inner{-webkit-mask-image:linear-gradient(to right,transparent 0,transparent 6px,#000 18%);mask-image:linear-gradient(to right,transparent 0,transparent 6px,#000 18%)}}
 
-.art{padding:calc(68px + clamp(40px,6vw,72px)) 0 clamp(64px,8vw,104px);background:var(--white);min-height:calc(100vh - 96px)}
-.art-col{max-width:720px;margin:0 auto}
+.art{padding:calc(68px + clamp(64px,8vw,104px)) 0 clamp(64px,8vw,104px);background:var(--white);min-height:calc(100vh - 96px)}
+.art-col{max-width:760px}
+.art-head{max-width:560px}
 .crumbs{font-size:13px;color:var(--muted);margin-bottom:26px}
 .crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:var(--navy)}
-.art h1{font-size:clamp(26px,3vw,40px);color:var(--text);margin-bottom:14px}
+.art h1{font-size:clamp(26px,3vw,44px);color:var(--text);margin-bottom:14px}
 .art-meta{font-size:13px;color:var(--muted);margin-bottom:34px}
 .art-short{background:var(--off);border:1px solid var(--border);border-left:3px solid var(--navy);border-radius:var(--rsm);padding:20px 24px;margin-bottom:30px}
 .art-short .svc-label{display:block}
@@ -1027,7 +1030,8 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
 .art-cta{background:var(--navy);border-radius:var(--r);padding:clamp(28px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .art-cta h2{font-size:clamp(20px,2vw,24px);color:#fff;margin-bottom:6px}
 .art-cta p{font-size:14.5px;color:rgba(255,255,255,.6);font-weight:300}
-.cq-list{display:flex;flex-direction:column;gap:16px;margin-top:40px}
+.cq-list{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+@media(max-width:1024px){.cq-list{grid-template-columns:repeat(2,1fr)}}@media(max-width:768px){.cq-list{grid-template-columns:1fr}}
 @media(max-width:600px){.art-cta{flex-direction:column;align-items:flex-start}.art-cta .btn{width:100%;justify-content:center}}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -1082,7 +1086,7 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
   </ul>
   <a href="/#contacto" class="btn btn-navy">Contame tu caso</a>
 </div>
-<main class="art"><div class="wrap"><div class="art-col" style="text-align:center">
+<main class="art"><div class="wrap"><div style="max-width:560px;margin:0 auto;text-align:center">
   <div class="eyebrow eb-c" style="justify-content:center;color:var(--navy)"><span>Error 404</span></div>
   <h1>Esta página no existe.</h1>
   <p class="sec-p" style="margin:0 auto 32px">Puede que la dirección esté mal escrita o que la página se haya movido.</p>

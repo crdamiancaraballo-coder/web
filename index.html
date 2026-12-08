@@ -1006,7 +1006,9 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
 @media(min-width:481px){.hero-btns{display:inline-grid!important;grid-template-columns:1fr 1fr}.hero-btns .btn{justify-content:center}}
 
 #consultas{padding:clamp(64px,8vw,104px) 0;background:#fff}
-.cq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:760px;margin:44px auto 0}
+.cq-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin-top:52px}
+.cq-grid .cq-card{flex:0 1 calc((100% - 44px)/3)}
+@media(max-width:1024px){.cq-grid .cq-card{flex-basis:calc((100% - 22px)/2)}}@media(max-width:768px){.cq-grid .cq-card{flex-basis:100%}}
 .cq-card{display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:26px 28px;text-decoration:none;transition:border-color .25s}
 .cq-card:hover{border-color:var(--navy)}
 .cq-k{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);opacity:.7}
@@ -1218,7 +1220,7 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
 <!-- CLIENTES -->
 <section id="clientes">
   <div class="wrap">
-    <div class="rv" style="max-width:520px;margin:0 auto;text-align:center">
+    <div class="rv" style="max-width:760px;margin:0 auto;text-align:center">
       <div class="eyebrow eb-c" style="justify-content:center;color:var(--navy)"><span>Para quién</span></div>
       <h2 class="sec-h2 rv-title">¿Te ves en alguno de estos casos?</h2>
       <p class="sec-p" style="margin:0 auto">Si es así, probablemente te pueda ayudar.</p>
