@@ -1003,6 +1003,17 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
 .cq-all{text-align:center;margin-top:28px}
 .cq-all a{font-size:14px;font-weight:600;color:var(--navy);text-decoration:none}
 
+/* logo opción C + menú en tablets */
+.logo-ico{height:23px!important}
+.logo-name{font-size:12.5px!important}
+.nav-links a{white-space:nowrap}
+@media(max-width:1100px){.nav-links{display:none!important}.ham{display:flex!important}}
+.tst-more{margin-top:32px}.tst-more .tst-stars{font-size:13px;letter-spacing:2px;margin-right:6px}
+
+/* evita la línea vertical en Windows con zoom: sin escala animada en la foto del inicio */
+.hero-img-inner img{transform:none!important;animation:none!important}
+@media(min-width:1025px){.hero-img-inner{-webkit-mask-image:linear-gradient(to right,transparent 0,transparent 6px,#000 18%);mask-image:linear-gradient(to right,transparent 0,transparent 6px,#000 18%)}}
+
 .art{padding:calc(68px + clamp(40px,6vw,72px)) 0 clamp(64px,8vw,104px);background:var(--white);min-height:calc(100vh - 96px)}
 .art-col{max-width:720px;margin:0 auto}
 .crumbs{font-size:13px;color:var(--muted);margin-bottom:26px}
@@ -1024,6 +1035,14 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://contadordamiancaraballo.com/iva-vehiculo-unipersonal">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cr. Damián Caraballo">
+<meta property="og:title" content="¿Puedo descontar el IVA de un vehículo en una unipersonal de servicios profesionales? | Cr. Damián Caraballo">
+<meta property="og:description" content="Sí, es posible, pero hay que tributar IRAE en lugar de IRPF. Cuándo conviene el cambio según tu facturación anual.">
+<meta property="og:url" content="https://contadordamiancaraballo.com/iva-vehiculo-unipersonal">
+<meta property="og:image" content="https://contadordamiancaraballo.com/og-image.jpg">
+<meta property="og:locale" content="es_UY">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "¿Puedo descontar el IVA de un vehículo en una unipersonal de servicios profesionales?", "description": "Sí, es posible, pero hay que tributar IRAE en lugar de IRPF. Cuándo conviene el cambio según tu facturación anual.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "inLanguage": "es-UY", "mainEntityOfPage": "https://contadordamiancaraballo.com/iva-vehiculo-unipersonal", "author": {"@type": "Person", "name": "Cr. Damián Caraballo", "url": "https://contadordamiancaraballo.com"}}</script>
 </head>
 <body>
@@ -1042,6 +1061,7 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
         <li><a href="/#clientes">Para quién</a></li>
         <li><a href="/#sobre">Sobre mí</a></li>
         <li><a href="/consultas">Consultas</a></li>
+        <li><a href="/#faq">Preguntas frecuentes</a></li>
         <li><a href="/#contacto">Contacto</a></li>
       </ul>
       <div style="display:flex;align-items:center;gap:10px">
@@ -1058,6 +1078,7 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
     <li><a href="/#clientes">Para quién</a></li>
     <li><a href="/#sobre">Sobre mí</a></li>
     <li><a href="/consultas">Consultas</a></li>
+        <li><a href="/#faq">Preguntas frecuentes</a></li>
         <li><a href="/#contacto">Contacto</a></li>
   </ul>
   <a href="/#contacto" class="btn btn-navy">Contame tu caso</a>
