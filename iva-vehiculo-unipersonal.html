@@ -1027,6 +1027,9 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
 .art-short .svc-label{display:block}
 .art-short p{font-size:16px;line-height:1.7;color:var(--text);font-weight:500}
 .art-h2{font-size:clamp(20px,2vw,24px);color:var(--text);margin:30px 0 12px}
+.art-list{font-size:16px;line-height:1.75;color:#2b3a4d;margin:-6px 0 20px;padding-left:22px}
+.art-list li{margin-bottom:8px}
+.art-list li strong{color:var(--text)}
 .art-note{font-size:13px;font-style:italic;color:var(--muted);margin:26px 0 40px;padding-top:20px;border-top:1px solid var(--border)}
 .art-cta{background:var(--navy);border-radius:var(--r);padding:clamp(28px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .art-cta h2{font-size:clamp(20px,2vw,24px);color:#fff;margin-bottom:6px}
@@ -1034,6 +1037,14 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
 .cq-list{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
 @media(max-width:1024px){.cq-list{grid-template-columns:repeat(2,1fr)}}@media(max-width:768px){.cq-list{grid-template-columns:1fr}}
 @media(max-width:600px){.art-cta{flex-direction:column;align-items:flex-start}.art-cta .btn{width:100%;justify-content:center}}
+.art-share{display:flex;align-items:center;gap:12px;margin:-14px 0 30px}
+.art-share span{font-size:12px;color:var(--muted);letter-spacing:.02em}
+.art-share-btns{display:flex;gap:8px}
+.art-share a,.art-share button{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--white);color:var(--navy);cursor:pointer;transition:background .15s,border-color .15s}
+.art-share a:hover,.art-share button:hover{background:var(--off);border-color:var(--navy)}
+.art-share svg{width:16px;height:16px}
+.art-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;font-size:13px;padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:999}
+.art-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
@@ -1093,6 +1104,14 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
   <div class="eyebrow" style="color:var(--navy)"><span>IVA · IRAE · IRPF</span></div>
   <h1>Si tengo una unipersonal de servicios profesionales, ¿puedo descontar el IVA de la compra de un vehículo?</h1>
   <div class="art-meta">Cr. Damián Caraballo · Diciembre 2026</div>
+  <div class="art-share">
+    <span>Compartir</span>
+    <div class="art-share-btns">
+      <a href="https://wa.me/?text=Si%20tengo%20una%20unipersonal%20de%20servicios%20profesionales%2C%20%C2%BFpuedo%20descontar%20el%20IVA%20de%20la%20compra%20de%20un%20veh%C3%ADculo%3F%20%E2%80%94%20https%3A//contadordamiancaraballo.com/iva-vehiculo-unipersonal" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.39 1.26 4.81L2 22l5.41-1.42a9.9 9.9 0 0 0 4.63 1.18h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2m0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.26-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.55-3.7 8.24-8.25 8.24m4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.4-.12-.56.13-.17.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.38-1.99-1.22-.74-.65-1.23-1.46-1.38-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.24-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42-.14-.01-.31-.01-.48-.01a.93.93 0 0 0-.67.31c-.23.25-.88.86-.88 2.09 0 1.23.9 2.42 1.02 2.59.13.16 1.77 2.69 4.28 3.78.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.16-.48-.28"/></svg></a>
+      <button type="button" class="art-share-ig" aria-label="Compartir en Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></button>
+      <button type="button" class="art-share-link" aria-label="Copiar enlace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10.5 13.5a3.5 3.5 0 0 0 5 0l2-2a3.5 3.5 0 0 0-5-5l-1 1"/><path d="M13.5 10.5a3.5 3.5 0 0 0-5 0l-2 2a3.5 3.5 0 0 0 5 5l1-1"/></svg></button>
+    </div>
+  </div>
   <div class="art-short"><span class="svc-label">Respuesta corta</span><p>Sí, es posible, pero para eso es necesario tributar IRAE en lugar de IRPF.</p></div>
   <p class="about-p">El artículo 126 del Decreto 220/998 establece que quienes tributan IVA por servicios personales sin estar comprendidos en el IRAE no pueden deducir el IVA incluido en la compra de vehículos.</p><p class="about-p">En la práctica, cuando la facturación anual supera aproximadamente los $3.100.000 (valores 2026), puede empezar a convenir la opción por IRAE. A esos niveles de facturación, la carga tributaria del IRPF puede volverse considerablemente más elevada, y el IRAE pasa a ser una alternativa más favorable.</p><p class="about-p">Además, al tributar IRAE, se habilita la posibilidad de descontar el IVA incluido en la compra del vehículo, siempre que se cumplan las condiciones establecidas por la normativa.</p><p class="about-p">Por el contrario, cuando la facturación es inferior a ese nivel, muchas veces el ahorro que se obtiene por descontar el IVA no compensa el mayor costo que puede implicar tributar IRAE en lugar de IRPF.</p><p class="about-p">Por eso, antes de tomar la decisión, es importante analizar ambos regímenes y determinar cuál resulta más conveniente de acuerdo con la facturación y las características de cada actividad.</p>
   <p class="art-note">Esta información es de carácter general. Cada situación requiere un análisis particular.</p>
@@ -1106,7 +1125,7 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
     <div class="foot-top-line"></div>
     <div class="ft">
       <div class="ft-row">
-        <div class="ft-copy">© <span id="footYear">2026</span> Cr. Damián Caraballo</div>
+        <div class="ft-copy">© <span id="footYear">2026</span> Cr. Damián Caraballo. Todos los derechos reservados.</div>
       </div>
     </div>
     </div>
@@ -1122,6 +1141,20 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
   if(ham&&mob){ham.addEventListener('click',function(){var o=mob.classList.toggle('open');ham.classList.toggle('open',o)});
     mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mob.classList.remove('open');ham.classList.remove('open')})});}
   var fy=document.getElementById('footYear'); if(fy) fy.textContent=new Date().getFullYear();
+  function toast(msg){
+    var t=document.createElement('div');t.className='art-toast';t.textContent=msg;document.body.appendChild(t);
+    requestAnimationFrame(function(){t.classList.add('show')});
+    setTimeout(function(){t.classList.remove('show');setTimeout(function(){t.remove()},250)},2200);
+  }
+  function fallbackCopy(u){var ta=document.createElement('textarea');ta.value=u;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();}
+  function copyLink(msg){
+    var u=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(u).then(function(){toast(msg||'Enlace copiado')},function(){fallbackCopy(u);toast(msg||'Enlace copiado')});
+    } else {fallbackCopy(u);toast(msg||'Enlace copiado');}
+  }
+  document.querySelectorAll('.art-share-link').forEach(function(b){b.addEventListener('click',function(){copyLink('Enlace copiado')})});
+  document.querySelectorAll('.art-share-ig').forEach(function(b){b.addEventListener('click',function(){copyLink('Enlace copiado: pegalo en tu historia o bio de Instagram')})});
 })();
 </script>
 </body>
