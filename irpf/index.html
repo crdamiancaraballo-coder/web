@@ -1285,7 +1285,7 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
         <legend><span class="ir-step">7 de 7</span>¿Tenés usuario para ingresar a DGI?</legend>
         <div class="ir-opts">
           <label class="ir-opt"><input type="radio" name="usr" id="u1" value="gubuy"><span>Sí, usuario gub.uy con nivel avanzado</span></label>
-          <label class="ir-opt"><input type="radio" name="usr" id="u2" value="abitab"><span>Sí, Identidad Digital Abitab</span></label>
+          <label class="ir-opt"><input type="radio" name="usr" id="u2" value="abitab"><span>Sí, Identidad Digital Abitab con registro máximo</span></label>
           <label class="ir-opt"><input type="radio" name="usr" id="u3" value="no"><span>No / no sé</span></label>
         </div>
         <p class="ir-err" id="e7">Elegí una opción.</p>
@@ -1456,7 +1456,7 @@ function items(d){
     if (d.nDis !== "0") L.push(["Constancia de discapacidad", "La constancia de la discapacidad de cada hijo con discapacidad."]);
   }
   L.push(d.usr === "no"
-    ? ["Usuario para DGI", "Ir a Abitab y solicitar la Identidad Digital Abitab solo para el ingreso a Servicios en línea de DGI (no tiene costo)."]
+    ? ["Usuario para DGI", "Ir a Abitab y solicitar la Identidad Digital Abitab con registro máximo, solo para el ingreso a Servicios en línea de DGI (no tiene costo)."]
     : ["Usuario para DGI", `Tener a mano el ${d.usr === "abitab" ? "Identidad Digital Abitab" : "usuario gub.uy"}.`]);
   return L;
 }
@@ -1481,7 +1481,7 @@ function summary(d, v, conLista){
   if (d.hip === "si") s.push("hipoteca" + (d.hComp === "Sí" ? `, compartida: ${d.hProp.toLowerCase()}` : ""));
   if (d.hipAnt) s.push("hipoteca sin declarar en años anteriores");
   if (d.hijos === "si") s.push(`hijos: ${d.nMen} menor(es)` + (d.nDis !== "0" ? `, ${d.nDis} con discapacidad` : "") + (d.comp === "Sí" ? `, deducción compartida: ${d.kProp.toLowerCase()}` : ""));
-  s.push({gubuy:"usuario gub.uy avanzado", abitab:"Identidad Digital Abitab", no:"sin usuario DGI"}[d.usr]);
+  s.push({gubuy:"usuario gub.uy avanzado", abitab:"Identidad Digital Abitab con registro máximo", no:"sin usuario DGI"}[d.usr]);
   let m = `Hola Damián, completé el formulario de IRPF 2026. Soy ${d.nombre}. Según el formulario, ${RES_TXT[v.k]}. Mi situación: ${s.join("; ")}.`;
   if (conLista){
     const todo = items(d).map(([t, txt], i) => `${i+1}. ${t}: ${txt}`).join("\n");
