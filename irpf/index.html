@@ -1223,17 +1223,17 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
             <select id="aseg" name="aseg"><option>Porto Seguro</option><option>ANDA</option><option>CGN</option><option>Sura</option><option>Mapfre</option><option>Otra</option></select>
           </div>
           <label class="ir-f" for="aComp">¿El contrato de alquiler está a nombre de más de una persona?</label>
-          <select id="aComp" name="aComp"><option>No sé</option><option>Sí</option><option>No</option></select>
+          <select id="aComp" name="aComp"><option value="" selected disabled>Elegí una opción</option><option>No</option><option>Sí</option><option>No sé</option></select>
           <div id="aPropSub" hidden>
             <label class="ir-f" for="aProp">¿Cómo se reparte el crédito?</label>
-            <select id="aProp" name="aProp"><option>En partes iguales</option><option>Todo yo (100%)</option><option>Todo la otra persona (100%)</option><option>Otra proporción</option><option>No sé</option></select>
+            <select id="aProp" name="aProp"><option>En partes iguales</option><option>Todo para mí (100%)</option><option>Todo para la otra persona (100%)</option><option>Otra proporción</option><option>No sé</option></select>
           </div>
           <p class="ir-help" id="aPropNota">Si la otra persona no tuvo retenciones de IRPF, conviene que el 100% lo deduzca quien sí las tuvo: si no, la parte que le corresponde a la otra persona se pierde.</p>
         </div>
         <div class="ir-opts ir-prev">
           <label class="ir-opt"><input type="checkbox" id="alqAnt" name="alqAnt"><span>Alquilé en años anteriores y no lo incluí en mi declaración<small>El crédito por alquiler se puede reclamar hasta cuatro años hacia atrás.</small></span></label>
         </div>
-        <p class="ir-err" id="e4">Elegí una opción.</p>
+        <p class="ir-err" id="e4">Elegí una opción en cada pregunta.</p>
       </fieldset>
 
       <fieldset>
@@ -1244,17 +1244,17 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
         </div>
         <div class="ir-sub" id="hipSub" hidden>
           <label class="ir-f" for="hComp">¿El préstamo está a nombre de más de una persona?</label>
-          <select id="hComp" name="hComp"><option>No sé</option><option>Sí</option><option>No</option></select>
+          <select id="hComp" name="hComp"><option value="" selected disabled>Elegí una opción</option><option>No</option><option>Sí</option><option>No sé</option></select>
           <div id="hPropSub" hidden>
             <label class="ir-f" for="hProp">¿Cómo se reparte la deducción?</label>
-            <select id="hProp" name="hProp"><option>En partes iguales</option><option>Todo yo (100%)</option><option>Todo la otra persona (100%)</option><option>Otra proporción</option><option>No sé</option></select>
+            <select id="hProp" name="hProp"><option>En partes iguales</option><option>Todo para mí (100%)</option><option>Todo para la otra persona (100%)</option><option>Otra proporción</option><option>No sé</option></select>
           </div>
           <p class="ir-help" id="hPropNota">Si la otra persona no tuvo retenciones de IRPF, conviene que el 100% lo deduzca quien sí las tuvo: si no, la parte que le corresponde a la otra persona se pierde.</p>
         </div>
         <div class="ir-opts ir-prev">
           <label class="ir-opt"><input type="checkbox" id="hipAnt" name="hipAnt"><span>Pagué cuotas en años anteriores y no las incluí en mi declaración<small>La deducción también se puede reclamar hasta cuatro años hacia atrás.</small></span></label>
         </div>
-        <p class="ir-err" id="e5">Elegí una opción.</p>
+        <p class="ir-err" id="e5">Elegí una opción en cada pregunta.</p>
       </fieldset>
 
       <fieldset>
@@ -1275,14 +1275,14 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
             </div>
           </div>
           <label class="ir-f" for="comp">¿El otro padre o madre también deduce a los hijos?</label>
-          <select id="comp" name="comp"><option>No sé</option><option>Sí</option><option>No</option></select>
+          <select id="comp" name="comp"><option value="" selected disabled>Elegí una opción</option><option>No</option><option>Sí</option><option>No sé</option></select>
           <div id="kPropSub" hidden>
             <label class="ir-f" for="kProp">¿Cómo se reparte la deducción?</label>
-            <select id="kProp" name="kProp"><option>En partes iguales</option><option>Todo yo (100%)</option><option>Todo la otra persona (100%)</option><option>Otra proporción</option><option>No sé</option></select>
+            <select id="kProp" name="kProp"><option>En partes iguales (50% cada uno)</option><option>Todo para mí (100%)</option><option>Todo para el otro padre o madre (100%)</option><option>No sé</option></select>
           </div>
           <p class="ir-help" id="kPropNota">Si la otra persona no tuvo retenciones de IRPF, conviene que el 100% lo deduzca quien sí las tuvo: si no, la parte que le corresponde a la otra persona se pierde.</p>
         </div>
-        <p class="ir-err" id="e6">Elegí una opción.</p>
+        <p class="ir-err" id="e6">Elegí una opción en cada pregunta.</p>
       </fieldset>
 
       <fieldset>
@@ -1371,9 +1371,9 @@ function sync(){
   $("aPropSub").hidden = $("aComp").value !== "Sí";
   $("hPropSub").hidden = $("hComp").value !== "Sí";
   $("kPropSub").hidden = $("comp").value !== "Sí";
-  $("aPropNota").hidden = $("aComp").value === "No";
-  $("hPropNota").hidden = $("hComp").value === "No";
-  $("kPropNota").hidden = $("comp").value === "No";
+  $("aPropNota").hidden = !["Sí", "No sé"].includes($("aComp").value);
+  $("hPropNota").hidden = !["Sí", "No sé"].includes($("hComp").value);
+  $("kPropNota").hidden = !["Sí", "No sé"].includes($("comp").value);
 }
 form.addEventListener("change", sync);
 form.addEventListener("input", sync);
@@ -1385,9 +1385,9 @@ function data(){
     trabajo: val("trabajo"), nEmp: $("nEmp").value, dic: val("dic"),
     tope: val("tope"), ret: val("ret"),
     alq: val("alq"), aContrato: $("aContrato").checked, aRecibos: $("aRecibos").checked,
-    aGarantia: $("aGarantia").checked, aseg: $("aseg").value, aComp: $("aComp").value, aProp: $("aProp").value, alqAnt: $("alqAnt").checked,
-    hip: val("hip"), hComp: $("hComp").value, hProp: $("hProp").value, hipAnt: $("hipAnt").checked,
-    hijos: val("hijos"), nMen: $("nMen").value, nDis: $("nDis").value, comp: $("comp").value, kProp: $("kProp").value,
+    aGarantia: $("aGarantia").checked, aseg: $("aseg").value, aComp: $("aComp").value || "", aProp: $("aProp").value, alqAnt: $("alqAnt").checked,
+    hip: val("hip"), hComp: $("hComp").value || "", hProp: $("hProp").value, hipAnt: $("hipAnt").checked,
+    hijos: val("hijos"), nMen: $("nMen").value, nDis: $("nDis").value, comp: $("comp").value || "", kProp: $("kProp").value,
     usr: val("usr")
   };
 }
@@ -1395,7 +1395,7 @@ function data(){
 function check(d){
   const tests = [
     ["e1", d.nombre && /^[0-9 +()-]{8,}$/.test(d.cel)],
-    ["e2", d.trabajo && d.dic], ["e3", d.tope && d.ret], ["e4", d.alq], ["e5", d.hip], ["e6", d.hijos], ["e7", d.usr]
+    ["e2", d.trabajo && d.dic], ["e3", d.tope && d.ret], ["e4", d.alq && (d.alq !== "si" || d.aComp)], ["e5", d.hip && (d.hip !== "si" || d.hComp)], ["e6", d.hijos && (d.hijos !== "si" || d.comp)], ["e7", d.usr]
   ];
   let first = null;
   for (const [id, ok] of tests){ $(id).classList.toggle("on", !ok); if (!ok && !first) first = $(id); }
@@ -1414,11 +1414,13 @@ function verdict(d){
   if (d.tope === "nose" && (multi || sinDic)) return {k:"revisar", t:"Puede que tengas que presentarla",
     p:`Como ${multi ? "tuviste más de un empleador" : "dejaste de trabajar antes de diciembre"}, estás obligado si tus ingresos superaron los $${TOPE}. Lo revisamos juntos.`};
   const ben = [];
-  const otro = (c, p) => c === "Sí" && p === "Todo la otra persona (100%)";
-  if (d.alq === "si" && !otro(d.aComp, d.aProp)) ben.push("el crédito por alquiler");
+  const otro = (c, p) => c === "Sí" && p === "Todo para la otra persona (100%)";
+  if (d.alq === "si" && d.aContrato && !otro(d.aComp, d.aProp)) ben.push("el crédito por alquiler");
   if (d.hip === "si" && !otro(d.hComp, d.hProp)) ben.push("la deducción del préstamo hipotecario");
   if (ben.length && d.ret === "si") return {k:"conviene", t:"Te conviene presentar la declaración",
     p:`No estás obligado, pero ${ben.join(" y ")} solo se ${ben.length > 1 ? "aprovechan" : "aprovecha"} presentándola. Como tuviste retenciones de IRPF, puede generarte una devolución.`};
+  if (d.alq === "si" && !d.aContrato && d.ret === "si") return {k:"revisar", t:"Puede convenirte presentarla",
+    p:"Para aprovechar el crédito por alquiler, el contrato tiene que estar a tu nombre o tenés que ser una de las partes. Lo revisamos juntos."};
   if (d.alqAnt || d.hipAnt) return {k:"conviene", t:"Te conviene revisar los años anteriores",
     p:`${d.alqAnt && d.hipAnt ? "El crédito por alquiler y la deducción del préstamo hipotecario se pueden" : d.alqAnt ? "El crédito por alquiler se puede" : "La deducción del préstamo hipotecario se puede"} reclamar hasta cuatro años hacia atrás, presentando o corrigiendo las declaraciones de esos años. Lo revisamos juntos.`};
   if (d.ret === "no") return {k:"no", t:"No necesitás presentar la declaración",
@@ -1456,12 +1458,12 @@ function items(d){
   if (d.hipAnt)
     L.push(["Préstamo de años anteriores", "Pedir al banco (o a la ANV) el resumen de pagos de las cuotas de cada año anterior que no se incluyó en la declaración."]);
   if (d.hijos === "si"){
-    L.push(["Datos de los hijos", "Número de cédula y fecha de nacimiento de cada hijo, y en qué proporción se deduce: 100% o 50% si se comparte la deducción con el otro padre o madre."]);
+    L.push(["Datos de los hijos", "Número de cédula y fecha de nacimiento de cada hijo" + (falta(d.comp, d.kProp) ? ", y en qué proporción se deduce: 100% o 50% si se comparte la deducción con el otro padre o madre." : ".")]);
     if (d.nDis !== "0") L.push(["Constancia de discapacidad", "La constancia de la discapacidad de cada hijo con discapacidad."]);
   }
   L.push(d.usr === "no"
     ? ["Usuario para DGI", "Ir a Abitab y solicitar la Identidad Digital Abitab con registro máximo, solo para el ingreso a Servicios en línea de DGI (no tiene costo)."]
-    : ["Usuario para DGI", `Tener a mano el ${d.usr === "abitab" ? "Identidad Digital Abitab" : "usuario gub.uy"}.`]);
+    : ["Usuario para DGI", `Tener a mano ${d.usr === "abitab" ? "la Identidad Digital Abitab" : "el usuario gub.uy"}.`]);
   return L;
 }
 
