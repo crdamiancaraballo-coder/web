@@ -1107,6 +1107,8 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
 #irpf .ir-verdict.v-conviene{border-left-color:#1e6b3a;background:#eef7f1}
 #irpf .ir-verdict.v-revisar{border-left-color:#c98a00;background:#fff8e6}
 #irpf .ir-verdict.v-no{border-left-color:var(--navy);background:var(--off)}
+#irpf .ir-indep{font-size:14.5px;line-height:1.65;color:#2b3a4d;background:var(--off);border:1px solid var(--border);border-left:3px solid var(--navy);border-radius:var(--rsm);padding:14px 18px;margin:-14px 0 24px}
+#irpf .ir-indep a{color:var(--navy);font-weight:600}
 #irpf .ir-hint{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
 </style>
 </head>
@@ -1154,6 +1156,8 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
   <h1>¿Tengo que presentar la declaración de IRPF 2026?</h1>
   <p class="ir-intro">Respondé estas preguntas en 2 minutos. Al final vas a saber si tenés que presentar la declaración, si te conviene presentarla aunque no estés obligado, y qué documentos juntar. Si corresponde, me escribís por WhatsApp con tu situación ya resumida.</p>
 
+  <p class="ir-indep">Este formulario es para trabajadores dependientes. Si trabajás por tu cuenta y facturás sin IRAE, siempre tenés que presentar la declaración: <a href="https://wa.me/59896295144?text=Hola%20Dami%C3%A1n%2C%20trabajo%20por%20mi%20cuenta%20y%20necesito%20presentar%20la%20declaraci%C3%B3n%20de%20IRPF%202026." target="_blank" rel="noopener">escribime directamente por WhatsApp</a>.</p>
+
     <form id="form" class="ir-panel" novalidate>
 
       <fieldset>
@@ -1166,7 +1170,7 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
       </fieldset>
 
       <fieldset>
-        <legend><span class="ir-step">2 de 7</span>¿Cuántos trabajos tuviste en 2026?</legend>
+        <legend><span class="ir-step">2 de 7</span>¿Cuántos trabajos en relación de dependencia tuviste en 2026?</legend>
         <div class="ir-opts">
           <label class="ir-opt"><input type="radio" name="trabajo" id="t1" value="uno"><span>Un solo trabajo</span></label>
           <label class="ir-opt"><input type="radio" name="trabajo" id="t2" value="multi"><span>Más de un trabajo<small>Multiempleo: dos o más empleadores en el año.</small></span></label>
