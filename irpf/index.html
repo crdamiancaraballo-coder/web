@@ -12,8 +12,8 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Declaración de IRPF 2026: agendá tu declaración | Cr. Damián Caraballo</title>
-<meta name="description" content="Completá el formulario en 2 minutos, mandame tu situación por WhatsApp y mirá qué documentos juntar para tu declaración de IRPF 2026.">
+<title>¿Tengo que presentar la declaración de IRPF 2026? | Cr. Damián Caraballo</title>
+<meta name="description" content="Respondé unas preguntas y sabé si tenés que presentar la declaración de IRPF 2026, si te conviene y qué documentos juntar. Si corresponde, agendala por WhatsApp.">
 <meta name="theme-color" content="#0c1f4a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1053,8 +1053,8 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
 <link rel="canonical" href="https://contadordamiancaraballo.com/irpf">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CDC · Cr. Damián Caraballo">
-<meta property="og:title" content="Declaración de IRPF 2026: agendá tu declaración | Cr. Damián Caraballo">
-<meta property="og:description" content="Completá el formulario en 2 minutos, mandame tu situación por WhatsApp y mirá qué documentos juntar para tu declaración de IRPF 2026.">
+<meta property="og:title" content="¿Tengo que presentar la declaración de IRPF 2026? | Cr. Damián Caraballo">
+<meta property="og:description" content="Respondé unas preguntas y sabé si tenés que presentar la declaración de IRPF 2026, si te conviene y qué documentos juntar. Si corresponde, agendala por WhatsApp.">
 <meta property="og:url" content="https://contadordamiancaraballo.com/irpf">
 <meta property="og:image" content="https://contadordamiancaraballo.com/og-image.jpg">
 <meta property="og:locale" content="es_UY">
@@ -1099,6 +1099,14 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
 #irpf .ir-docs{background:var(--off);border:1px solid var(--border);border-left:3px solid var(--navy);border-radius:var(--rsm);padding:16px 20px;margin:0 0 22px;font-size:15px;line-height:1.65;color:var(--text)}
 #irpf .ir-docs b{overflow-wrap:anywhere}
 #irpf #form,#irpf #res,#irpf fieldset{scroll-margin-top:96px}
+#irpf p.ir-help{font-size:13px;color:var(--muted);margin:8px 0 0}
+#irpf .ir-verdict{border-radius:var(--rsm);padding:18px 20px;margin:0 0 24px;border:1px solid var(--border);border-left:4px solid var(--navy);background:var(--off)}
+#irpf .ir-verdict b{display:block;font-size:17px;color:var(--text);margin-bottom:6px}
+#irpf .ir-verdict p{font-size:15px;line-height:1.65;color:#2b3a4d;margin:0}
+#irpf .ir-verdict.v-obligado{border-left-color:#c62828;background:#fdf1f0}
+#irpf .ir-verdict.v-conviene{border-left-color:#1e6b3a;background:#eef7f1}
+#irpf .ir-verdict.v-revisar{border-left-color:#c98a00;background:#fff8e6}
+#irpf .ir-verdict.v-no{border-left-color:var(--navy);background:var(--off)}
 #irpf .ir-hint{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
 </style>
 </head>
@@ -1143,13 +1151,13 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
 <main class="art" id="irpf"><div class="wrap"><div class="art-col">
   <div class="crumbs"><a href="/">Inicio</a> › IRPF 2026</div>
   <div class="eyebrow" style="color:var(--navy)"><span>Declaración jurada</span></div>
-  <h1>Declaración de IRPF 2026</h1>
-  <p class="ir-intro">Completá este formulario en 2 minutos. Al final vas a ver qué documentos juntar según tu caso, y podés escribirme por WhatsApp con tu situación ya resumida.</p>
+  <h1>¿Tengo que presentar la declaración de IRPF 2026?</h1>
+  <p class="ir-intro">Respondé estas preguntas en 2 minutos. Al final vas a saber si tenés que presentar la declaración, si te conviene presentarla aunque no estés obligado, y qué documentos juntar. Si corresponde, me escribís por WhatsApp con tu situación ya resumida.</p>
 
     <form id="form" class="ir-panel" novalidate>
 
       <fieldset>
-        <legend><span class="ir-step">1 de 6</span>Tus datos</legend>
+        <legend><span class="ir-step">1 de 7</span>Tus datos</legend>
         <label class="ir-f" for="nombre">Nombre y apellido</label>
         <input type="text" id="nombre" name="nombre" autocomplete="name" required>
         <label class="ir-f" for="cel">Celular</label>
@@ -1158,7 +1166,7 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
       </fieldset>
 
       <fieldset>
-        <legend><span class="ir-step">2 de 6</span>¿Cuántos trabajos tuviste en 2026?</legend>
+        <legend><span class="ir-step">2 de 7</span>¿Cuántos trabajos tuviste en 2026?</legend>
         <div class="ir-opts">
           <label class="ir-opt"><input type="radio" name="trabajo" id="t1" value="uno"><span>Un solo trabajo</span></label>
           <label class="ir-opt"><input type="radio" name="trabajo" id="t2" value="multi"><span>Más de un trabajo<small>Multiempleo: dos o más empleadores en el año.</small></span></label>
@@ -1176,7 +1184,25 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
       </fieldset>
 
       <fieldset>
-        <legend><span class="ir-step">3 de 6</span>¿Pagaste alquiler de tu vivienda única y permanente en 2026?</legend>
+        <legend><span class="ir-step">3 de 7</span>¿Tus ingresos nominales de 2026 superaron los $963.510?</legend>
+        <p class="ir-help ir-help-top">Sumá todos tus trabajos del año, antes de descuentos e incluido el aguinaldo. Monto provisorio, del año anterior: lo actualizo cuando la DGI publique el de 2026.</p>
+        <div class="ir-opts" style="margin-top:12px">
+          <label class="ir-opt"><input type="radio" name="tope" id="m1" value="si"><span>Sí</span></label>
+          <label class="ir-opt"><input type="radio" name="tope" id="m2" value="no"><span>No</span></label>
+          <label class="ir-opt"><input type="radio" name="tope" id="m3" value="nose"><span>No sé</span></label>
+        </div>
+        <p class="ir-q ir-q2">¿Te retuvieron IRPF durante 2026?</p>
+        <div class="ir-opts">
+          <label class="ir-opt"><input type="radio" name="ret" id="r1" value="si"><span>Sí</span></label>
+          <label class="ir-opt"><input type="radio" name="ret" id="r2" value="no"><span>No</span></label>
+          <label class="ir-opt"><input type="radio" name="ret" id="r3" value="nose"><span>No sé</span></label>
+        </div>
+        <p class="ir-help">Lo ves en tu recibo de sueldo, en la línea de IRPF.</p>
+        <p class="ir-err" id="e3">Elegí una opción en cada pregunta.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="ir-step">4 de 7</span>¿Pagaste alquiler de tu vivienda única y permanente en 2026?</legend>
         <div class="ir-opts">
           <label class="ir-opt"><input type="radio" name="alq" id="a1" value="si"><span>Sí</span></label>
           <label class="ir-opt"><input type="radio" name="alq" id="a2" value="no"><span>No</span></label>
@@ -1192,24 +1218,43 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
             <label class="ir-f" for="aseg">¿Cuál?</label>
             <select id="aseg" name="aseg"><option>Porto Seguro</option><option>ANDA</option><option>CGN</option><option>Sura</option><option>Mapfre</option><option>Otra</option></select>
           </div>
+          <label class="ir-f" for="aComp">¿Compartís el crédito del alquiler con otra persona que también figura en el contrato?</label>
+          <select id="aComp" name="aComp"><option>No sé</option><option>Sí</option><option>No</option></select>
+          <div id="aPropSub" hidden>
+            <label class="ir-f" for="aProp">¿Cómo se reparten?</label>
+            <select id="aProp" name="aProp"><option>En partes iguales</option><option>Todo yo (100%)</option><option>Todo la otra persona (100%)</option><option>Otra proporción</option><option>No sé</option></select>
+          </div>
+          <p class="ir-help" id="aPropNota">Si la otra persona no tuvo retenciones de IRPF, conviene que el 100% lo deduzca quien sí las tuvo: si no, la parte que le corresponde a la otra persona se pierde.</p>
         </div>
         <div class="ir-opts ir-prev">
           <label class="ir-opt"><input type="checkbox" id="alqAnt" name="alqAnt"><span>Alquilé en años anteriores y no lo incluí en mi declaración<small>El crédito por alquiler se puede reclamar hasta cuatro años hacia atrás.</small></span></label>
-        </div>
-        <p class="ir-err" id="e3">Elegí una opción.</p>
-      </fieldset>
-
-      <fieldset>
-        <legend><span class="ir-step">4 de 6</span>¿Pagaste cuotas de préstamo hipotecario de tu vivienda única y permanente en 2026?</legend>
-        <div class="ir-opts">
-          <label class="ir-opt"><input type="radio" name="hip" id="h1" value="si"><span>Sí</span></label>
-          <label class="ir-opt"><input type="radio" name="hip" id="h2" value="no"><span>No</span></label>
         </div>
         <p class="ir-err" id="e4">Elegí una opción.</p>
       </fieldset>
 
       <fieldset>
-        <legend><span class="ir-step">5 de 6</span>¿Tenés hijos a cargo?</legend>
+        <legend><span class="ir-step">5 de 7</span>¿Pagaste cuotas de préstamo hipotecario de tu vivienda única y permanente en 2026?</legend>
+        <div class="ir-opts">
+          <label class="ir-opt"><input type="radio" name="hip" id="h1" value="si"><span>Sí</span></label>
+          <label class="ir-opt"><input type="radio" name="hip" id="h2" value="no"><span>No</span></label>
+        </div>
+        <div class="ir-sub" id="hipSub" hidden>
+          <label class="ir-f" for="hComp">¿Compartís la deducción con otro titular del préstamo?</label>
+          <select id="hComp" name="hComp"><option>No sé</option><option>Sí</option><option>No</option></select>
+          <div id="hPropSub" hidden>
+            <label class="ir-f" for="hProp">¿Cómo se reparten?</label>
+            <select id="hProp" name="hProp"><option>En partes iguales</option><option>Todo yo (100%)</option><option>Todo la otra persona (100%)</option><option>Otra proporción</option><option>No sé</option></select>
+          </div>
+          <p class="ir-help" id="hPropNota">Si la otra persona no tuvo retenciones de IRPF, conviene que el 100% lo deduzca quien sí las tuvo: si no, la parte que le corresponde a la otra persona se pierde.</p>
+        </div>
+        <div class="ir-opts ir-prev">
+          <label class="ir-opt"><input type="checkbox" id="hipAnt" name="hipAnt"><span>Pagué cuotas en años anteriores y no las incluí en mi declaración<small>La deducción también se puede reclamar hasta cuatro años hacia atrás.</small></span></label>
+        </div>
+        <p class="ir-err" id="e5">Elegí una opción.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="ir-step">6 de 7</span>¿Tenés hijos a cargo?</legend>
         <div class="ir-opts">
           <label class="ir-opt"><input type="radio" name="hijos" id="k1" value="si"><span>Sí<small>Menores de edad, o con discapacidad de cualquier edad.</small></span></label>
           <label class="ir-opt"><input type="radio" name="hijos" id="k2" value="no"><span>No</span></label>
@@ -1227,33 +1272,40 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
           </div>
           <label class="ir-f" for="comp">¿Compartís la deducción con el otro padre o madre?</label>
           <select id="comp" name="comp"><option>No sé</option><option>Sí</option><option>No</option></select>
+          <div id="kPropSub" hidden>
+            <label class="ir-f" for="kProp">¿Cómo se reparten?</label>
+            <select id="kProp" name="kProp"><option>En partes iguales</option><option>Todo yo (100%)</option><option>Todo la otra persona (100%)</option><option>Otra proporción</option><option>No sé</option></select>
+          </div>
+          <p class="ir-help" id="kPropNota">Si la otra persona no tuvo retenciones de IRPF, conviene que el 100% lo deduzca quien sí las tuvo: si no, la parte que le corresponde a la otra persona se pierde.</p>
         </div>
-        <p class="ir-err" id="e5">Elegí una opción.</p>
+        <p class="ir-err" id="e6">Elegí una opción.</p>
       </fieldset>
 
       <fieldset>
-        <legend><span class="ir-step">6 de 6</span>¿Tenés usuario para ingresar a DGI?</legend>
+        <legend><span class="ir-step">7 de 7</span>¿Tenés usuario para ingresar a DGI?</legend>
         <div class="ir-opts">
           <label class="ir-opt"><input type="radio" name="usr" id="u1" value="gubuy"><span>Sí, usuario gub.uy con nivel avanzado</span></label>
           <label class="ir-opt"><input type="radio" name="usr" id="u2" value="abitab"><span>Sí, Identidad Digital Abitab</span></label>
           <label class="ir-opt"><input type="radio" name="usr" id="u3" value="no"><span>No / no sé</span></label>
         </div>
-        <p class="ir-err" id="e6">Elegí una opción.</p>
+        <p class="ir-err" id="e7">Elegí una opción.</p>
       </fieldset>
 
-
-      <div class="ir-actions"><button type="submit" class="btn btn-navy" id="send">Enviar por WhatsApp</button></div>
+      <div class="ir-actions"><button type="submit" class="btn btn-navy" id="send">Ver mi resultado</button></div>
     </form>
 
     <section id="res" class="ir-panel" hidden aria-live="polite">
       <h2 id="rTitle"></h2>
-      <p class="ir-lead" id="rLead"></p>
-      <h3>Qué juntar para tu declaración</h3>
-      <ul class="ir-list" id="rList"></ul>
-      <p class="ir-note" id="rNote" hidden></p>
-      <p class="ir-docs">Cuando tengas todo, mandámelo junto en un solo envío, por WhatsApp o a <b>cr_damiancaraballo@outlook.com</b>, y no por partes. Si te surge alguna duda mientras lo juntás, escribime.</p>
+      <div class="ir-verdict" id="rVer"><b id="rVerT"></b><p id="rVerP"></p></div>
+      <div id="rTodo">
+        <p class="ir-lead" id="rLead"></p>
+        <h3>Qué juntar para tu declaración</h3>
+        <ul class="ir-list" id="rList"></ul>
+        <p class="ir-note" id="rNote" hidden></p>
+        <p class="ir-docs">Cuando tengas todo, mandámelo junto en un solo envío, por WhatsApp o a <b>cr_damiancaraballo@outlook.com</b>, y no por partes. Si te surge alguna duda mientras lo juntás, escribime.</p>
+      </div>
       <a class="btn btn-navy" id="waBtn" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
-      <p class="ir-hint">Si WhatsApp no se abrió solo, tocá el botón.</p>
+      <p class="ir-hint" id="rHint">Si WhatsApp no se abrió solo, tocá el botón.</p>
       <button type="button" class="ir-ghost" id="edit">Corregir mis respuestas</button>
     </section>
 </div></div></main>
@@ -1300,6 +1352,7 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
 const WA = "59896295144";
 // Link de la aplicación web de Google Apps Script (termina en /exec). Registra cada envío en la planilla.
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbzPrnRVZJ9_fZ9jCOTHQLrpo75U0xOcvQKHQIm8uxFMeEM52_rHQD-pKTBMd68Txz1J/exec";
+const TOPE = "963.510";
 
 const $ = i => document.getElementById(i);
 const val = n => document.querySelector(`input[name=${n}]:checked`)?.value || "";
@@ -1309,7 +1362,14 @@ function sync(){
   $("multiSub").hidden = val("trabajo") !== "multi";
   $("alqSub").hidden = val("alq") !== "si";
   $("garSub").hidden = !$("aGarantia").checked;
+  $("hipSub").hidden = val("hip") !== "si";
   $("hijosSub").hidden = val("hijos") !== "si";
+  $("aPropSub").hidden = $("aComp").value !== "Sí";
+  $("hPropSub").hidden = $("hComp").value !== "Sí";
+  $("kPropSub").hidden = $("comp").value !== "Sí";
+  $("aPropNota").hidden = $("aComp").value === "No";
+  $("hPropNota").hidden = $("hComp").value === "No";
+  $("kPropNota").hidden = $("comp").value === "No";
 }
 form.addEventListener("change", sync);
 form.addEventListener("input", sync);
@@ -1319,9 +1379,11 @@ function data(){
   return {
     nombre: $("nombre").value.trim(), cel: $("cel").value.trim(),
     trabajo: val("trabajo"), nEmp: $("nEmp").value, dic: val("dic"),
+    tope: val("tope"), ret: val("ret"),
     alq: val("alq"), aContrato: $("aContrato").checked, aRecibos: $("aRecibos").checked,
-    aGarantia: $("aGarantia").checked, aseg: $("aseg").value, alqAnt: $("alqAnt").checked,
-    hip: val("hip"), hijos: val("hijos"), nMen: $("nMen").value, nDis: $("nDis").value, comp: $("comp").value,
+    aGarantia: $("aGarantia").checked, aseg: $("aseg").value, aComp: $("aComp").value, aProp: $("aProp").value, alqAnt: $("alqAnt").checked,
+    hip: val("hip"), hComp: $("hComp").value, hProp: $("hProp").value, hipAnt: $("hipAnt").checked,
+    hijos: val("hijos"), nMen: $("nMen").value, nDis: $("nDis").value, comp: $("comp").value, kProp: $("kProp").value,
     usr: val("usr")
   };
 }
@@ -1329,13 +1391,45 @@ function data(){
 function check(d){
   const tests = [
     ["e1", d.nombre && /^[0-9 +()-]{8,}$/.test(d.cel)],
-    ["e2", d.trabajo && d.dic], ["e3", d.alq], ["e4", d.hip], ["e5", d.hijos], ["e6", d.usr]
+    ["e2", d.trabajo && d.dic], ["e3", d.tope && d.ret], ["e4", d.alq], ["e5", d.hip], ["e6", d.hijos], ["e7", d.usr]
   ];
   let first = null;
   for (const [id, ok] of tests){ $(id).classList.toggle("on", !ok); if (!ok && !first) first = $(id); }
   if (first) (first.closest("fieldset") || first).scrollIntoView({behavior:"smooth", block:"center"});
   return !first;
 }
+
+// Resultado de la guía: obligado, conviene, revisar o no.
+function verdict(d){
+  const multi = d.trabajo === "multi", sinDic = d.dic === "no";
+  const motivos = [];
+  if (d.tope === "si" && multi) motivos.push("tuviste más de un empleador");
+  if (d.tope === "si" && sinDic) motivos.push("no tuviste ingresos en diciembre");
+  if (motivos.length) return {k:"obligado", t:"Tenés que presentar la declaración jurada",
+    p:`Estás obligado porque tus ingresos superaron los $${TOPE} y ${motivos.join(" y ")}.`};
+  if (d.tope === "nose" && (multi || sinDic)) return {k:"revisar", t:"Puede que tengas que presentarla",
+    p:`Como ${multi ? "tuviste más de un empleador" : "dejaste de trabajar antes de diciembre"}, estás obligado si tus ingresos superaron los $${TOPE}. Lo revisamos juntos.`};
+  const ben = [];
+  const otro = (c, p) => c === "Sí" && p === "Todo la otra persona (100%)";
+  if (d.alq === "si" && !otro(d.aComp, d.aProp)) ben.push("el crédito por alquiler");
+  if (d.hip === "si" && !otro(d.hComp, d.hProp)) ben.push("la deducción del préstamo hipotecario");
+  if (ben.length && d.ret === "si") return {k:"conviene", t:"Te conviene presentar la declaración",
+    p:`No estás obligado, pero ${ben.join(" y ")} solo se ${ben.length > 1 ? "aprovechan" : "aprovecha"} presentándola. Como tuviste retenciones de IRPF, puede generarte una devolución.`};
+  if (d.alqAnt || d.hipAnt) return {k:"conviene", t:"Te conviene revisar los años anteriores",
+    p:`${d.alqAnt && d.hipAnt ? "El crédito por alquiler y la deducción del préstamo hipotecario se pueden" : d.alqAnt ? "El crédito por alquiler se puede" : "La deducción del préstamo hipotecario se puede"} reclamar hasta cuatro años hacia atrás, presentando o corrigiendo las declaraciones de esos años. Lo revisamos juntos.`};
+  if (d.ret === "no") return {k:"no", t:"No necesitás presentar la declaración",
+    p:"No estás obligado y, como no tuviste retenciones de IRPF en 2026, no hay nada para recuperar."};
+  if (d.ret === "si" && (multi || sinDic)) return {k:"revisar", t:"Puede convenirte presentarla",
+    p:"No estás obligado, pero como tuviste más de un trabajo o dejaste de trabajar antes de diciembre, una posible devolución no se hace de forma automática. Lo revisamos juntos."};
+  if (d.ret === "si" && d.hijos === "si") return {k:"revisar", t:"Puede convenirte presentarla",
+    p:"Si no le presentaste a tu empleador el formulario 3100 con tus hijos, la deducción por hijos se recupera presentando la declaración. Lo revisamos juntos."};
+  if (d.ret === "si") return {k:"no", t:"No necesitás presentar la declaración",
+    p:"No estás obligado. Si te corresponde una devolución, la DGI te la hace de forma automática, sin que tengas que presentar nada."};
+  return {k:"revisar", t:"Hay que revisarlo",
+    p:"Con tus respuestas no queda claro si tenés que presentarla o si te conviene. Fijate en tu recibo de sueldo si tenés descuento de IRPF, o lo vemos juntos."};
+}
+
+const falta = (c, p) => c === "No sé" || (c === "Sí" && (p === "Otra proporción" || p === "No sé"));
 
 function items(d){
   const L = [["Número de cédula", "El número de cédula de quien hace la declaración."]];
@@ -1347,11 +1441,16 @@ function items(d){
     L.push(["Contrato de alquiler", "Copia del contrato de alquiler. Si hubo cambio de contrato en 2026, todos los que estuvieron vigentes en el año."]);
     L.push(["Pagos del alquiler", "Los recibos de pago o comprobantes de transferencia de enero a diciembre de 2026."]);
     if (d.aGarantia) L.push(["Resumen de la garantía", `Pedir a ${d.aseg === "Otra" ? "la garantía" : d.aseg} el resumen de pagos del alquiler del año 2026.`]);
+    if (falta(d.aComp, d.aProp)) L.push(["Proporción del alquiler", "En qué proporción se reparte el crédito con el otro inquilino. Si no hay acuerdo, es en partes iguales."]);
   }
   if (d.alqAnt)
     L.push(["Alquileres de años anteriores", "Los contratos y los recibos o comprobantes de pago de los años anteriores en que hubo alquiler, para revisar si corresponde reclamar el crédito."]);
-  if (d.hip === "si")
+  if (d.hip === "si"){
     L.push(["Resumen del préstamo hipotecario", "Pedir al banco (o a la ANV) el resumen de pagos de las cuotas del año 2026."]);
+    if (falta(d.hComp, d.hProp)) L.push(["Proporción del préstamo", "En qué proporción se reparte la deducción con el otro titular. Si no hay acuerdo, es en partes iguales."]);
+  }
+  if (d.hipAnt)
+    L.push(["Préstamo de años anteriores", "Pedir al banco (o a la ANV) el resumen de pagos de las cuotas de cada año anterior que no se incluyó en la declaración."]);
   if (d.hijos === "si"){
     L.push(["Datos de los hijos", "Número de cédula y fecha de nacimiento de cada hijo, y en qué proporción se deduce: 100% o 50% si se comparte la deducción con el otro padre o madre."]);
     if (d.nDis !== "0") L.push(["Constancia de discapacidad", "La constancia de la discapacidad de cada hijo con discapacidad."]);
@@ -1365,44 +1464,63 @@ function items(d){
 function notes(d){
   const N = [];
   if (d.alq === "si" && !d.aContrato) N.push("Para deducir el alquiler, el contrato tiene que estar a tu nombre o tenés que ser parte; lo vemos cuando te contacte.");
-  if (d.hijos === "si" && d.comp !== "No") N.push("Si compartís la deducción por hijos con el otro padre o madre, lo vemos juntos.");
+  if (d.hijos === "si" && falta(d.comp, d.kProp)) N.push("Si compartís la deducción por hijos con el otro padre o madre, lo vemos juntos.");
   return N.join(" ");
 }
 
-function summary(d){
+const RES_TXT = {obligado:"tengo que presentar la declaración", conviene:"me conviene presentarla", revisar:"hay que revisar mi caso", no:"no necesito presentarla, pero quiero consultarte"};
+
+function summary(d, v, conLista){
   const s = [];
   s.push(d.trabajo === "multi" ? `más de un trabajo (${d.nEmp} empleadores)` : "un solo trabajo");
   if (d.dic === "no") s.push("no trabajaba en diciembre");
-  if (d.alq === "si") s.push("alquiler" + (d.aGarantia ? ` con garantía ${d.aseg}` : ""));
+  s.push({si:`ingresos por encima de $${TOPE}`, no:`ingresos por debajo de $${TOPE}`, nose:"no sé si superé el monto"}[d.tope]);
+  s.push({si:"con retenciones de IRPF", no:"sin retenciones de IRPF", nose:"no sé si tuve retenciones"}[d.ret]);
+  if (d.alq === "si") s.push("alquiler" + (d.aGarantia ? ` con garantía ${d.aseg}` : "") + (d.aComp === "Sí" ? `, compartido: ${d.aProp.toLowerCase()}` : ""));
   if (d.alqAnt) s.push("alquiler sin declarar en años anteriores");
-  if (d.hip === "si") s.push("hipoteca");
-  if (d.hijos === "si") s.push(`hijos: ${d.nMen} menor(es)` + (d.nDis !== "0" ? `, ${d.nDis} con discapacidad` : ""));
+  if (d.hip === "si") s.push("hipoteca" + (d.hComp === "Sí" ? `, compartida: ${d.hProp.toLowerCase()}` : ""));
+  if (d.hipAnt) s.push("hipoteca sin declarar en años anteriores");
+  if (d.hijos === "si") s.push(`hijos: ${d.nMen} menor(es)` + (d.nDis !== "0" ? `, ${d.nDis} con discapacidad` : "") + (d.comp === "Sí" ? `, deducción compartida: ${d.kProp.toLowerCase()}` : ""));
   s.push({gubuy:"usuario gub.uy avanzado", abitab:"Identidad Digital Abitab", no:"sin usuario DGI"}[d.usr]);
-  const todo = items(d).map(([t, txt], i) => `${i+1}. ${t}: ${txt}`).join("\n");
-  return `Hola Damián, completé el formulario de IRPF 2026. Soy ${d.nombre}. Mi situación: ${s.join("; ")}.\n\n*Lo que tengo que juntar:*\n${todo}\n\n*Cuando tenga todo, te lo mando junto en un solo envío. Si me surge alguna duda, te consulto.*`;
+  let m = `Hola Damián, completé el formulario de IRPF 2026. Soy ${d.nombre}. Según el formulario, ${RES_TXT[v.k]}. Mi situación: ${s.join("; ")}.`;
+  if (conLista){
+    const todo = items(d).map(([t, txt], i) => `${i+1}. ${t}: ${txt}`).join("\n");
+    m += `\n\n*Lo que tengo que juntar:*\n${todo}\n\n*Cuando tenga todo, te lo mando junto en un solo envío. Si me surge alguna duda, te consulto.*`;
+  }
+  return m;
 }
 
 form.addEventListener("submit", e => {
   e.preventDefault();
   const d = data();
   if (!check(d)) return;
-  const url = `https://wa.me/${WA}?text=${encodeURIComponent(summary(d))}`;
+  const v = verdict(d), lista = v.k !== "no";
+  d.resultado = v.t;
+  const url = `https://wa.me/${WA}?text=${encodeURIComponent(summary(d, v, lista))}`;
   if (ENDPOINT.startsWith("https://")){
     try { fetch(ENDPOINT, {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"text/plain"}, body:JSON.stringify(d)}).catch(()=>{}); } catch(_){}
   }
-  try { window.open(url, "_blank", "noopener"); } catch(_){}
+  if (lista) { try { window.open(url, "_blank", "noopener"); } catch(_){} }
   const first = d.nombre.split(" ")[0];
   $("rTitle").textContent = `Gracias, ${first}.`;
-  $("rLead").textContent = "Para agendar tu declaración, enviame el mensaje que se abrió en WhatsApp: ya está escrito, solo tenés que tocar enviar. Mientras tanto, andá juntando esto:";
-  const list = $("rList"); list.replaceChildren();
-  items(d).forEach(([t, txt], i) => {
-    const li = document.createElement("li");
-    li.innerHTML = `<div class="ir-num">${i+1}</div><div><b></b><span></span></div>`;
-    li.querySelector("b").textContent = t;
-    li.querySelector("span").textContent = txt;
-    list.append(li);
-  });
-  const n = notes(d); $("rNote").hidden = !n; $("rNote").textContent = n;
+  $("rVer").className = `ir-verdict v-${v.k}`;
+  $("rVerT").textContent = v.t;
+  $("rVerP").textContent = v.p;
+  $("rTodo").hidden = !lista;
+  $("rHint").hidden = !lista;
+  if (lista){
+    $("rLead").textContent = "Para agendar tu declaración, enviame el mensaje que se abrió en WhatsApp: ya está escrito, solo tenés que tocar enviar. Mientras tanto, andá juntando esto:";
+    const list = $("rList"); list.replaceChildren();
+    items(d).forEach(([t, txt], i) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<div class="ir-num">${i+1}</div><div><b></b><span></span></div>`;
+      li.querySelector("b").textContent = t;
+      li.querySelector("span").textContent = txt;
+      list.append(li);
+    });
+    const n = notes(d); $("rNote").hidden = !n; $("rNote").textContent = n;
+  }
+  $("waBtn").textContent = lista ? "Abrir WhatsApp" : "Si igual querés consultarme, escribime";
   $("waBtn").href = url;
   form.hidden = true; res.hidden = false;
   res.scrollIntoView({behavior:"smooth", block:"start"});
