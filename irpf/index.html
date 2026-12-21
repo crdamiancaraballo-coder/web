@@ -1338,7 +1338,7 @@ function check(d){
 }
 
 function items(d){
-  const L = [];
+  const L = [["Número de cédula", "El número de cédula de quien hace la declaración."]];
   if (d.trabajo === "multi")
     L.push(["Constancia de cada empleador", `Pedir a cada empleador (${d.nEmp}) la constancia de ingresos y retenciones de IRPF del año 2026.`]);
   else if (d.dic === "no")
@@ -1379,7 +1379,7 @@ function summary(d){
   if (d.hijos === "si") s.push(`hijos: ${d.nMen} menor(es)` + (d.nDis !== "0" ? `, ${d.nDis} con discapacidad` : ""));
   s.push({gubuy:"usuario gub.uy avanzado", abitab:"Identidad Digital Abitab", no:"sin usuario DGI"}[d.usr]);
   const todo = items(d).map(([t, txt], i) => `${i+1}. ${t}: ${txt}`).join("\n");
-  return `Hola Damián, completé el formulario de IRPF 2026. Soy ${d.nombre}. Mi situación: ${s.join("; ")}.\n\nLo que tengo que juntar:\n${todo}\n\n*Cuando tenga todo, te lo mando junto en un solo envío. Si me surge alguna duda, te consulto.*`;
+  return `Hola Damián, completé el formulario de IRPF 2026. Soy ${d.nombre}. Mi situación: ${s.join("; ")}.\n\n*Lo que tengo que juntar:*\n${todo}\n\n*Cuando tenga todo, te lo mando junto en un solo envío. Si me surge alguna duda, te consulto.*`;
 }
 
 form.addEventListener("submit", e => {
