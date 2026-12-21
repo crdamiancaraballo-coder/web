@@ -1079,6 +1079,8 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
 #irpf .ir-consent{font-size:14px;font-weight:400}
 #irpf .ir-sub{margin:12px 0 0 14px;padding:4px 0 4px 18px;border-left:2px solid var(--border)}
 #irpf .ir-sub p.ir-q{font-size:13px;font-weight:600;color:var(--text);margin:12px 0 8px}
+#irpf p.ir-q2{font-size:15px;font-weight:600;color:var(--text);margin:20px 0 10px}
+#irpf .ir-prev{margin-top:14px}
 #irpf .ir-err{color:#c62828;font-size:14px;margin-top:8px;display:none}
 #irpf .ir-err.on{display:block}
 #irpf .ir-actions{margin-top:24px}
@@ -1165,7 +1167,12 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
           <label class="ir-f" for="nEmp">¿Cuántos empleadores?</label>
           <select id="nEmp" name="nEmp"><option>2</option><option>3</option><option>4 o más</option></select>
         </div>
-        <p class="ir-err" id="e2">Elegí una opción.</p>
+        <p class="ir-q ir-q2">¿Seguías trabajando en diciembre de 2026?</p>
+        <div class="ir-opts">
+          <label class="ir-opt"><input type="radio" name="dic" id="d1" value="si"><span>Sí</span></label>
+          <label class="ir-opt"><input type="radio" name="dic" id="d2" value="no"><span>No<small>Dejé de trabajar antes de diciembre</small></span></label>
+        </div>
+        <p class="ir-err" id="e2">Elegí una opción en cada pregunta.</p>
       </fieldset>
 
       <fieldset>
@@ -1185,6 +1192,9 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
             <label class="ir-f" for="aseg">¿Cuál?</label>
             <select id="aseg" name="aseg"><option>Porto Seguro</option><option>ANDA</option><option>CGN</option><option>Sura</option><option>Mapfre</option><option>Otra</option></select>
           </div>
+        </div>
+        <div class="ir-opts ir-prev">
+          <label class="ir-opt"><input type="checkbox" id="alqAnt" name="alqAnt"><span>Alquilé en años anteriores y no lo incluí en mi declaración<small>El crédito por alquiler se puede reclamar hasta cuatro años hacia atrás</small></span></label>
         </div>
         <p class="ir-err" id="e3">Elegí una opción.</p>
       </fieldset>
@@ -1308,9 +1318,9 @@ sync();
 function data(){
   return {
     nombre: $("nombre").value.trim(), cel: $("cel").value.trim(),
-    trabajo: val("trabajo"), nEmp: $("nEmp").value,
+    trabajo: val("trabajo"), nEmp: $("nEmp").value, dic: val("dic"),
     alq: val("alq"), aContrato: $("aContrato").checked, aRecibos: $("aRecibos").checked,
-    aGarantia: $("aGarantia").checked, aseg: $("aseg").value,
+    aGarantia: $("aGarantia").checked, aseg: $("aseg").value, alqAnt: $("alqAnt").checked,
     hip: val("hip"), hijos: val("hijos"), nMen: $("nMen").value, nDis: $("nDis").value, comp: $("comp").value,
     usr: val("usr")
   };
@@ -1319,7 +1329,7 @@ function data(){
 function check(d){
   const tests = [
     ["e1", d.nombre && /^[0-9 +()-]{8,}$/.test(d.cel)],
-    ["e2", d.trabajo], ["e3", d.alq], ["e4", d.hip], ["e5", d.hijos], ["e6", d.usr]
+    ["e2", d.trabajo && d.dic], ["e3", d.alq], ["e4", d.hip], ["e5", d.hijos], ["e6", d.usr]
   ];
   let first = null;
   for (const [id, ok] of tests){ $(id).classList.toggle("on", !ok); if (!ok && !first) first = $(id); }
@@ -1331,11 +1341,15 @@ function items(d){
   const L = [];
   if (d.trabajo === "multi")
     L.push(["Constancia de cada empleador", `Pedir a cada empleador (${d.nEmp}) la constancia de ingresos y retenciones de IRPF del año 2026.`]);
+  else if (d.dic === "no")
+    L.push(["Constancia del empleador", "Pedir al empleador la constancia de ingresos y retenciones de IRPF del año 2026."]);
   if (d.alq === "si"){
     L.push(["Contrato de alquiler", "Copia del contrato de alquiler. Si hubo cambio de contrato en 2026, todos los que estuvieron vigentes en el año."]);
     L.push(["Pagos del alquiler", "Los recibos de pago o comprobantes de transferencia de enero a diciembre de 2026."]);
     if (d.aGarantia) L.push(["Resumen de la garantía", `Pedir a ${d.aseg === "Otra" ? "la garantía" : d.aseg} el resumen de pagos del alquiler del año 2026.`]);
   }
+  if (d.alqAnt)
+    L.push(["Alquileres de años anteriores", "Los contratos y los recibos o comprobantes de pago de los años anteriores en que hubo alquiler, para revisar si corresponde reclamar el crédito."]);
   if (d.hip === "si")
     L.push(["Resumen del préstamo hipotecario", "Pedir al banco (o a la ANV) el resumen de pagos de las cuotas del año 2026."]);
   if (d.hijos === "si"){
@@ -1358,7 +1372,9 @@ function notes(d){
 function summary(d){
   const s = [];
   s.push(d.trabajo === "multi" ? `más de un trabajo (${d.nEmp} empleadores)` : "un solo trabajo");
+  if (d.dic === "no") s.push("no trabajaba en diciembre");
   if (d.alq === "si") s.push("alquiler" + (d.aGarantia ? ` con garantía ${d.aseg}` : ""));
+  if (d.alqAnt) s.push("alquiler sin declarar en años anteriores");
   if (d.hip === "si") s.push("hipoteca");
   if (d.hijos === "si") s.push(`hijos: ${d.nMen} menor(es)` + (d.nDis !== "0" ? `, ${d.nDis} mayor(es) con discapacidad` : ""));
   s.push({gubuy:"usuario gub.uy avanzado", abitab:"Identidad Digital Abitab", no:"sin usuario DGI"}[d.usr]);
