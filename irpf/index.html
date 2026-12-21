@@ -1363,7 +1363,7 @@ function summary(d){
   if (d.hijos === "si") s.push(`hijos: ${d.nMen} menor(es)` + (d.nDis !== "0" ? `, ${d.nDis} mayor(es) con discapacidad` : ""));
   s.push({gubuy:"usuario gub.uy avanzado", abitab:"Identidad Digital Abitab", no:"sin usuario DGI"}[d.usr]);
   const todo = items(d).map(([t, txt], i) => `${i+1}. ${t}: ${txt}`).join("\n");
-  return `Hola Damián, completé el formulario de IRPF 2026. Soy ${d.nombre}. Mi situación: ${s.join("; ")}.\n\nLo que tengo que juntar:\n${todo}\n\nCuando tenga todo, te lo mando junto en un solo envío. Si me surge alguna duda, te consulto.`;
+  return `Hola Damián, completé el formulario de IRPF 2026. Soy ${d.nombre}. Mi situación: ${s.join("; ")}.\n\nLo que tengo que juntar:\n${todo}\n\n*Cuando tenga todo, te lo mando junto en un solo envío. Si me surge alguna duda, te consulto.*`;
 }
 
 form.addEventListener("submit", e => {
