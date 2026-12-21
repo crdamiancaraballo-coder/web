@@ -1161,7 +1161,7 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
         <legend><span class="ir-step">2 de 6</span>¿Cuántos trabajos tuviste en 2026?</legend>
         <div class="ir-opts">
           <label class="ir-opt"><input type="radio" name="trabajo" id="t1" value="uno"><span>Un solo trabajo</span></label>
-          <label class="ir-opt"><input type="radio" name="trabajo" id="t2" value="multi"><span>Más de un trabajo<small>Multiempleo: dos o más empleadores en el año</small></span></label>
+          <label class="ir-opt"><input type="radio" name="trabajo" id="t2" value="multi"><span>Más de un trabajo<small>Multiempleo: dos o más empleadores en el año.</small></span></label>
         </div>
         <div class="ir-sub" id="multiSub" hidden>
           <label class="ir-f" for="nEmp">¿Cuántos empleadores?</label>
@@ -1170,7 +1170,7 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
         <p class="ir-q ir-q2">¿Seguías trabajando en diciembre de 2026?</p>
         <div class="ir-opts">
           <label class="ir-opt"><input type="radio" name="dic" id="d1" value="si"><span>Sí</span></label>
-          <label class="ir-opt"><input type="radio" name="dic" id="d2" value="no"><span>No<small>Dejé de trabajar antes de diciembre</small></span></label>
+          <label class="ir-opt"><input type="radio" name="dic" id="d2" value="no"><span>No<small>Dejé de trabajar antes de diciembre.</small></span></label>
         </div>
         <p class="ir-err" id="e2">Elegí una opción en cada pregunta.</p>
       </fieldset>
@@ -1186,7 +1186,7 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
           <div class="ir-opts">
             <label class="ir-opt"><input type="checkbox" id="aContrato" name="aContrato"><span>El contrato está a mi nombre o soy una de las partes</span></label>
             <label class="ir-opt"><input type="checkbox" id="aRecibos" name="aRecibos"><span>Tengo los recibos o comprobantes de transferencia</span></label>
-            <label class="ir-opt"><input type="checkbox" id="aGarantia" name="aGarantia"><span>Tengo garantía de alquiler<small>Aseguradora, ANDA, CGN u otra</small></span></label>
+            <label class="ir-opt"><input type="checkbox" id="aGarantia" name="aGarantia"><span>Tengo garantía de alquiler<small>Aseguradora, ANDA, CGN u otra.</small></span></label>
           </div>
           <div id="garSub" hidden>
             <label class="ir-f" for="aseg">¿Cuál?</label>
@@ -1194,7 +1194,7 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
           </div>
         </div>
         <div class="ir-opts ir-prev">
-          <label class="ir-opt"><input type="checkbox" id="alqAnt" name="alqAnt"><span>Alquilé en años anteriores y no lo incluí en mi declaración<small>El crédito por alquiler se puede reclamar hasta cuatro años hacia atrás</small></span></label>
+          <label class="ir-opt"><input type="checkbox" id="alqAnt" name="alqAnt"><span>Alquilé en años anteriores y no lo incluí en mi declaración<small>El crédito por alquiler se puede reclamar hasta cuatro años hacia atrás.</small></span></label>
         </div>
         <p class="ir-err" id="e3">Elegí una opción.</p>
       </fieldset>
@@ -1211,17 +1211,17 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
       <fieldset>
         <legend><span class="ir-step">5 de 6</span>¿Tenés hijos a cargo?</legend>
         <div class="ir-opts">
-          <label class="ir-opt"><input type="radio" name="hijos" id="k1" value="si"><span>Sí<small>Menores de edad, o mayores con discapacidad</small></span></label>
+          <label class="ir-opt"><input type="radio" name="hijos" id="k1" value="si"><span>Sí<small>Menores de edad, o con discapacidad de cualquier edad.</small></span></label>
           <label class="ir-opt"><input type="radio" name="hijos" id="k2" value="no"><span>No</span></label>
         </div>
         <div class="ir-sub" id="hijosSub" hidden>
           <div class="ir-row">
             <div>
-              <label class="ir-f" for="nMen">Hijos menores de edad</label>
+              <label class="ir-f" for="nMen">Cantidad de hijos menores de edad sin discapacidad</label>
               <select id="nMen" name="nMen"><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4 o más</option></select>
             </div>
             <div>
-              <label class="ir-f" for="nDis">Hijos mayores con discapacidad</label>
+              <label class="ir-f" for="nDis">Cantidad de hijos con discapacidad, de cualquier edad</label>
               <select id="nDis" name="nDis"><option selected>0</option><option>1</option><option>2</option><option>3 o más</option></select>
             </div>
           </div>
@@ -1354,7 +1354,7 @@ function items(d){
     L.push(["Resumen del préstamo hipotecario", "Pedir al banco (o a la ANV) el resumen de pagos de las cuotas del año 2026."]);
   if (d.hijos === "si"){
     L.push(["Datos de los hijos", "Número de cédula y fecha de nacimiento de cada hijo, y en qué proporción se deduce: 100% o 50% si se comparte la deducción con el otro padre o madre."]);
-    if (d.nDis !== "0") L.push(["Constancia de discapacidad", "La constancia de la discapacidad de cada hijo mayor de edad."]);
+    if (d.nDis !== "0") L.push(["Constancia de discapacidad", "La constancia de la discapacidad de cada hijo con discapacidad."]);
   }
   L.push(d.usr === "no"
     ? ["Usuario para DGI", "Ir a Abitab y solicitar la Identidad Digital Abitab solo para el ingreso a Servicios en línea de DGI (no tiene costo)."]
@@ -1376,7 +1376,7 @@ function summary(d){
   if (d.alq === "si") s.push("alquiler" + (d.aGarantia ? ` con garantía ${d.aseg}` : ""));
   if (d.alqAnt) s.push("alquiler sin declarar en años anteriores");
   if (d.hip === "si") s.push("hipoteca");
-  if (d.hijos === "si") s.push(`hijos: ${d.nMen} menor(es)` + (d.nDis !== "0" ? `, ${d.nDis} mayor(es) con discapacidad` : ""));
+  if (d.hijos === "si") s.push(`hijos: ${d.nMen} menor(es)` + (d.nDis !== "0" ? `, ${d.nDis} con discapacidad` : ""));
   s.push({gubuy:"usuario gub.uy avanzado", abitab:"Identidad Digital Abitab", no:"sin usuario DGI"}[d.usr]);
   const todo = items(d).map(([t, txt], i) => `${i+1}. ${t}: ${txt}`).join("\n");
   return `Hola Damián, completé el formulario de IRPF 2026. Soy ${d.nombre}. Mi situación: ${s.join("; ")}.\n\nLo que tengo que juntar:\n${todo}\n\n*Cuando tenga todo, te lo mando junto en un solo envío. Si me surge alguna duda, te consulto.*`;
