@@ -1190,7 +1190,7 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
       </fieldset>
 
       <fieldset>
-        <legend><span class="ir-step">4 de 6</span>¿Pagaste un préstamo hipotecario de tu vivienda única y permanente en 2026?</legend>
+        <legend><span class="ir-step">4 de 6</span>¿Pagaste cuotas de préstamo hipotecario de tu vivienda única y permanente en 2026?</legend>
         <div class="ir-opts">
           <label class="ir-opt"><input type="radio" name="hip" id="h1" value="si"><span>Sí</span></label>
           <label class="ir-opt"><input type="radio" name="hip" id="h2" value="no"><span>No</span></label>
@@ -1215,7 +1215,7 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
               <select id="nDis" name="nDis"><option selected>0</option><option>1</option><option>2</option><option>3 o más</option></select>
             </div>
           </div>
-          <label class="ir-f" for="comp">¿Compartís la deducción con el otro progenitor?</label>
+          <label class="ir-f" for="comp">¿Compartís la deducción con el otro padre o madre?</label>
           <select id="comp" name="comp"><option>No sé</option><option>Sí</option><option>No</option></select>
         </div>
         <p class="ir-err" id="e5">Elegí una opción.</p>
@@ -1231,8 +1231,6 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
         <p class="ir-err" id="e6">Elegí una opción.</p>
       </fieldset>
 
-      <label class="ir-opt ir-consent"><input type="checkbox" id="ok" name="ok"><span>Acepto que Damián Caraballo guarde estos datos solo para gestionar mi declaración de IRPF (Ley 18.331).</span></label>
-      <p class="ir-err" id="e7">Necesito tu autorización para registrar tus datos.</p>
 
       <div class="ir-actions"><button type="submit" class="btn btn-navy" id="send">Enviar por WhatsApp</button></div>
     </form>
@@ -1321,7 +1319,7 @@ function data(){
 function check(d){
   const tests = [
     ["e1", d.nombre && /^[0-9 +()-]{8,}$/.test(d.cel)],
-    ["e2", d.trabajo], ["e3", d.alq], ["e4", d.hip], ["e5", d.hijos], ["e6", d.usr], ["e7", $("ok").checked]
+    ["e2", d.trabajo], ["e3", d.alq], ["e4", d.hip], ["e5", d.hijos], ["e6", d.usr]
   ];
   let first = null;
   for (const [id, ok] of tests){ $(id).classList.toggle("on", !ok); if (!ok && !first) first = $(id); }
@@ -1332,28 +1330,28 @@ function check(d){
 function items(d){
   const L = [];
   if (d.trabajo === "multi")
-    L.push(["Constancia de cada empleador", `Pedile a cada uno de tus empleadores (${d.nEmp}) la constancia de ingresos y retenciones de IRPF del año 2026.`]);
+    L.push(["Constancia de cada empleador", `Pedir a cada empleador (${d.nEmp}) la constancia de ingresos y retenciones de IRPF del año 2026.`]);
   if (d.alq === "si"){
-    L.push(["Contrato de alquiler", "El contrato de alquiler. Si cambiaste de contrato en 2026, todos los que estuvieron vigentes en el año."]);
-    L.push(["Pagos del alquiler", "Los recibos o comprobantes de transferencia de enero a diciembre de 2026."]);
-    if (d.aGarantia) L.push(["Constancia de la garantía", `Pedile a ${d.aseg === "Otra" ? "tu aseguradora" : d.aseg} la constancia de pagos de alquiler del año 2026.`]);
+    L.push(["Contrato de alquiler", "Copia del contrato de alquiler. Si hubo cambio de contrato en 2026, todos los que estuvieron vigentes en el año."]);
+    L.push(["Pagos del alquiler", "Los recibos de pago o comprobantes de transferencia de enero a diciembre de 2026."]);
+    if (d.aGarantia) L.push(["Resumen de la garantía", `Pedir a ${d.aseg === "Otra" ? "la garantía" : d.aseg} el resumen de pagos del alquiler del año 2026.`]);
   }
   if (d.hip === "si")
-    L.push(["Constancia del préstamo hipotecario", "Pedile al banco o a la ANV la constancia de lo pagado en 2026."]);
+    L.push(["Resumen del préstamo hipotecario", "Pedir al banco (o a la ANV) el resumen de pagos de las cuotas del año 2026."]);
   if (d.hijos === "si"){
-    L.push(["Cédula de tus hijos", "Tené a mano la cédula de cada hijo."]);
-    if (d.nDis !== "0") L.push(["Constancia de discapacidad", "La constancia de la discapacidad de tu hijo mayor de edad."]);
+    L.push(["Datos de los hijos", "Número de cédula y fecha de nacimiento de cada hijo, y en qué proporción se deduce: 100% o 50% si se comparte la deducción con el otro padre o madre."]);
+    if (d.nDis !== "0") L.push(["Constancia de discapacidad", "La constancia de la discapacidad de cada hijo mayor de edad."]);
   }
   L.push(d.usr === "no"
-    ? ["Usuario para DGI", "Tramitá tu usuario gub.uy con nivel avanzado o la Identidad Digital Abitab. Lo vas a necesitar para la declaración."]
-    : ["Usuario para DGI", `Tené a mano tu ${d.usr === "abitab" ? "Identidad Digital Abitab" : "usuario gub.uy"}.`]);
+    ? ["Usuario para DGI", "Ir a Abitab y solicitar la Identidad Digital Abitab solo para el ingreso a Servicios en línea de DGI (no tiene costo)."]
+    : ["Usuario para DGI", `Tener a mano el ${d.usr === "abitab" ? "Identidad Digital Abitab" : "usuario gub.uy"}.`]);
   return L;
 }
 
 function notes(d){
   const N = [];
   if (d.alq === "si" && !d.aContrato) N.push("Para deducir el alquiler, el contrato tiene que estar a tu nombre o tenés que ser parte; lo vemos cuando te contacte.");
-  if (d.hijos === "si" && d.comp !== "No") N.push("Si compartís la deducción por hijos con el otro progenitor, lo vemos juntos.");
+  if (d.hijos === "si" && d.comp !== "No") N.push("Si compartís la deducción por hijos con el otro padre o madre, lo vemos juntos.");
   return N.join(" ");
 }
 
@@ -1364,7 +1362,8 @@ function summary(d){
   if (d.hip === "si") s.push("hipoteca");
   if (d.hijos === "si") s.push(`hijos: ${d.nMen} menor(es)` + (d.nDis !== "0" ? `, ${d.nDis} mayor(es) con discapacidad` : ""));
   s.push({gubuy:"usuario gub.uy avanzado", abitab:"Identidad Digital Abitab", no:"sin usuario DGI"}[d.usr]);
-  return `Hola Damián, completé el formulario de IRPF 2026. Soy ${d.nombre}. Mi situación: ${s.join("; ")}.`;
+  const todo = items(d).map(([t, txt], i) => `${i+1}. ${t}: ${txt}`).join("\n");
+  return `Hola Damián, completé el formulario de IRPF 2026. Soy ${d.nombre}. Mi situación: ${s.join("; ")}.\n\nLo que tengo que juntar:\n${todo}`;
 }
 
 form.addEventListener("submit", e => {
