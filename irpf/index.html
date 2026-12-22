@@ -1493,7 +1493,7 @@ function summary(d, v, conLista){
   let m = `Hola Damián, completé el formulario de IRPF 2026. Soy ${d.nombre}. Según el formulario, ${RES_TXT[v.k]}. Mi situación: ${s.join("; ")}.`;
   if (conLista){
     const todo = items(d).map(([t, txt], i) => `${i+1}. ${t}: ${txt}`).join("\n");
-    m += `\n\n*Lo que tengo que juntar:*\n${todo}\n\n*Cuando tenga todo, te lo mando junto en un solo envío. Si me surge alguna duda, te consulto.*`;
+    m += `\n\n*Lo que tengo que juntar:*\n\n${todo}\n\n*Cuando tenga todo, te lo mando junto en un solo envío. Si me surge alguna duda, te consulto.*`;
   }
   return m;
 }
