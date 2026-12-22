@@ -1426,7 +1426,9 @@ function verdict(d){
   if (d.ret === "no") return {k:"no", t:"No necesitás presentar la declaración",
     p:"No estás obligado y, como no tuviste retenciones de IRPF en 2026, no hay nada para recuperar."};
   if (d.ret === "si" && (multi || sinDic)) return {k:"revisar", t:"Puede convenirte presentarla",
-    p:"No estás obligado, pero como tuviste más de un trabajo o dejaste de trabajar antes de diciembre, una posible devolución no se hace de forma automática. Lo revisamos juntos."};
+    p: multi
+      ? `No estás obligado, porque tus ingresos no superaron los $${TOPE}. Pero como tuviste más de un trabajo, una posible devolución no se hace de forma automática. Lo revisamos juntos.`
+      : `No estás obligado, porque tus ingresos no superaron los $${TOPE}. Pero como dejaste de trabajar antes de diciembre, tu empleador no hizo el ajuste anual y una posible devolución no se hace de forma automática. Lo revisamos juntos.`};
   if (d.ret === "si" && d.hijos === "si") return {k:"revisar", t:"Puede convenirte presentarla",
     p:"Si no le presentaste a tu empleador el formulario 3100 con tus hijos, la deducción por hijos se recupera presentando la declaración. Lo revisamos juntos."};
   if (d.ret === "si") return {k:"no", t:"No necesitás presentar la declaración",
