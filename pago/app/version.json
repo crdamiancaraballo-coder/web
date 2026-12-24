@@ -1,1 +1,1 @@
-{"version":"1.0.0","novedades":"Primera versión de PAYBot: panel de escritorio y envío automático de WhatsApp."}
+{"version":"1.0.1","novedades":"Vencimientos por tipo de cliente: cada grupo (Profesional, Escribano, No profesional, IVA Mínimo, Régimen General) usa su propia fecha y recibe sus avisos."}
