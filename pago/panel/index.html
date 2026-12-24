@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAYBot</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/pago/app/icono.png">
+<style>
+:root{
+  --navy:#173F82; --navy-d:#0c1f4a; --gold:#E8A020; --bg:#F4F6FA; --card:#fff; --text:#0B1929; --muted:#6B7A8E;
+  --line:#E2E6EF; --ok:#1e6b3a; --okbg:#eef7f1; --warn:#9a6a00; --warnbg:#fff8e6; --bad:#c62828; --badbg:#fdf1f0;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+header{background:var(--navy-d);color:#fff;padding:14px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+header h1{font-family:Georgia,"Playfair Display",serif;font-size:20px;margin:0;font-weight:700}
+header .per{font-size:13px;opacity:.8}
+header .sp{flex:1}
+nav{display:flex;gap:4px;padding:0 22px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:52px;z-index:19;overflow-x:auto}
+nav button{border:0;background:none;padding:13px 14px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+nav button.on{color:var(--navy);border-bottom-color:var(--navy)}
+main{padding:20px 22px 60px;max-width:1280px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:50px;padding:10px 18px;font-size:13.5px;font-weight:600;cursor:pointer;background:var(--navy);color:#fff;white-space:nowrap}
+.btn.sec{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn.sec:hover{border-color:var(--navy)}
+.btn.gold{background:var(--gold)}
+.btn.sm{padding:6px 12px;font-size:12.5px}
+.btn[disabled]{opacity:.55;pointer-events:none}
+header .btn.sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi small{color:var(--muted);font-size:12px;display:block;margin-bottom:4px}
+.kpi b{font-size:24px;color:var(--navy)}
+.kpi .s{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bar .sp{flex:1}
+input[type=text],input[type=search],select{font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--text);min-height:38px}
+input:focus,select:focus{outline:none;border-color:var(--navy)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{background:var(--navy);color:#fff;text-align:left;font-size:12.5px;font-weight:600;padding:10px 12px;white-space:nowrap}
+td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:middle}
+tr.click{cursor:pointer}
+tr.click:hover td{background:#f8faff}
+td .sub{color:var(--muted);font-size:12px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:50px;white-space:nowrap}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.pe{background:var(--warnbg);color:var(--warn)}.tag.at{background:var(--badbg);color:var(--bad)}.tag.gr{background:var(--bg);color:var(--muted)}
+.acts{display:flex;gap:6px;justify-content:flex-end}
+.det td{background:#fbfcfe}
+.items{display:flex;gap:6px;flex-wrap:wrap}
+.items span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:12.5px}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.box h3{margin:0 0 4px;font-size:16px}
+.box p{margin:4px 0 12px;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label.f{display:block;font-size:12.5px;font-weight:600;margin-bottom:5px}
+label.f input,label.f select{width:100%}
+.sw{display:flex;align-items:center;gap:10px;padding:8px 0}
+.sw input{width:20px;height:20px;accent-color:var(--navy)}
+.estado{display:flex;align-items:center;gap:8px;font-size:13px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted);display:inline-block}
+.dot.ok{background:#2e9a5a}.dot.bad{background:var(--bad)}.dot.warn{background:var(--gold)}
+#modal{position:fixed;inset:0;background:rgba(11,25,41,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#modal.on{display:flex}
+#modal .in{background:#fff;border-radius:16px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:22px}
+#modal h3{margin:0 0 14px;font-size:18px}
+#modal .ft{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--text);color:#fff;padding:11px 18px;border-radius:50px;font-size:13.5px;display:none;z-index:60;max-width:90vw}
+#toast.on{display:block}
+#load{position:fixed;inset:0;background:rgba(244,246,250,.7);display:none;align-items:center;justify-content:center;z-index:40;font-weight:600;color:var(--navy)}
+#load.on{display:flex}
+.err{background:var(--badbg);border:1px solid #f3c7c4;border-left:4px solid var(--bad);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.vrow{display:grid;grid-template-columns:150px 170px 40px;gap:8px;margin-bottom:8px;align-items:center}
+.x{border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer}
+@media(max-width:700px){main,header,nav{padding-left:12px;padding-right:12px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>PAYBot</h1>
+  <span class="per" id="hPer">Cargando…</span>
+  <span class="sp"></span>
+  <span class="per" id="hVer"></span>
+  <button class="btn sec sm" id="bAct">↻ Actualizar</button>
+</header>
+<nav id="nav">
+  <button data-t="periodo" class="on">Este período</button>
+  <button data-t="clientes">Clientes</button>
+  <button data-t="vencimientos">Vencimientos</button>
+  <button data-t="historial">Historial</button>
+  <button data-t="ajustes">Ajustes</button>
+</nav>
+<main id="main"></main>
+<div id="modal"><div class="in" id="mIn"></div></div>
+<div id="toast"></div>
+<div id="load">Cargando…</div>
+
+<script>
+// Conexión con la planilla. La clave se guarda en esta computadora (la deja el instalador o se pega una vez).
+var API = "https://script.google.com/macros/s/AKfycbxyQJzEA6v_CXGo_dvGU65eF6MlkEcdDdeGQhxOvEzTovjXAuUZkHyLKPKkLZu7o-6Y/exec";
+var KEY = "";
+(function () {
+  var m = location.hash.match(/k=([A-Za-z0-9]+)/);
+  if (m) {
+    try { localStorage.setItem('cdc_clave', m[1]); } catch (e) {}
+    KEY = m[1];
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+})();
+
+var D = null, TAB = 'periodo', FILTRO = 'todos', BUSCA = '', ABIERTO = {};
+var $ = function (id) { return document.getElementById(id); };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function toast(t) { var e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(function () { e.classList.remove('on'); }, 3200); }
+function cargando(on, txt) { $('load').textContent = txt || 'Cargando…'; $('load').classList.toggle('on', !!on); }
+
+function clave() {
+  if (KEY) return KEY;
+  try { return localStorage.getItem('cdc_clave') || ''; } catch (e) { return ''; }
+}
+
+function api(body) {
+  body.k = clave();
+  return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (d && d.error === 'clave') { pedirClave(true); throw new Error('clave'); }
+      if (!d || !d.ok) throw new Error((d && (d.error || d.detalle)) || 'sin respuesta');
+      return d;
+    });
+}
+
+function pedirClave(mal) {
+  modal('<h3>Conectar con tu planilla</h3>' +
+    (mal ? '<div class="err">La clave no coincide. Revisala en la pestaña <b>Ajustes</b> de la planilla.</div>' : '') +
+    '<p style="color:var(--muted);margin-top:0">Pegá la <b>Clave del programa de la Mac</b>, que está en la pestaña <b>Ajustes</b> de tu planilla CDC Pagos. Se pide una sola vez.</p>' +
+    '<label class="f">Clave<input type="text" id="iClave" autocomplete="off"></label>' +
+    '<div class="ft"><button class="btn" id="bClave">Conectar</button></div>');
+  $('bClave').onclick = function () {
+    var v = $('iClave').value.trim(); if (!v) return;
+    try { localStorage.setItem('cdc_clave', v); } catch (e) {}
+    KEY = v; cerrarModal(); cargar();
+  };
+}
+
+function cargar(silencioso) {
+  if (!clave()) { pedirClave(false); return; }
+  if (!silencioso) cargando(true);
+  api({ a: 'panel' }).then(function (d) {
+    D = d; cargando(false);
+    $('hPer').textContent = 'Período abierto ' + d.periodo + (d.vence ? ' · vence ' + d.vence : '');
+    pintar();
+  }).catch(function (e) {
+    cargando(false);
+    if (e.message === 'clave') return;
+    $('main').innerHTML = '<div class="err"><b>No se pudo conectar con la planilla.</b><br>Revisá tu conexión a internet y tocá <b>Actualizar</b>. (' + esc(e.message) + ')</div>';
+  });
+}
+
+/* ---------------- pestañas ---------------- */
+document.querySelectorAll('#nav button').forEach(function (b) {
+  b.onclick = function () {
+    TAB = b.dataset.t;
+    document.querySelectorAll('#nav button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    pintar();
+  };
+});
+$('bAct').onclick = function () { cargar(); };
+
+function pintar() {
+  if (!D) return;
+  ({ periodo: vPeriodo, clientes: vClientes, vencimientos: vVenc, historial: vHist, ajustes: vAjustes })[TAB]();
+}
+
+/* ---------------- ESTE PERÍODO ---------------- */
+function vPeriodo() {
+  var act = D.clientes.filter(function (c) { return c.activo && !c.empieza; });
+  var ok = act.filter(function (c) { return c.confirmado; }).length;
+  var pend = act.length - ok;
+  var atr = act.filter(function (c) { return c.atrasados.length; }).length;
+  var av = D.avisos.length ? D.avisos.map(function (a) { return (a.hecho ? '✓ ' : '') + a.nombre + ': ' + a.cuando; }).join('<br>')
+    : '<span style="color:var(--bad)">Falta cargar el vencimiento de ' + esc(D.periodo) + '</span>';
+  var prog = progEstado();
+
+  var h = '<div class="kpis">' +
+    '<div class="kpi"><small>Confirmaron</small><b>' + ok + ' / ' + act.length + '</b><div class="s">' + (act.length ? Math.round(ok * 100 / act.length) : 0) + '% del período ' + esc(D.periodo) + '</div></div>' +
+    '<div class="kpi"><small>Pendientes</small><b style="color:' + (pend ? 'var(--warn)' : 'var(--ok)') + '">' + pend + '</b><div class="s">' + (atr ? atr + ' con períodos atrasados' : 'Sin atrasados') + '</div></div>' +
+    '<div class="kpi"><small>Vencimiento</small><b>' + esc(D.vence || '—') + '</b><div class="s">' + av + '</div></div>' +
+    '<div class="kpi"><small>Envío de WhatsApp</small><div class="estado" style="margin-top:6px"><span class="dot ' + prog.c + '"></span><b style="font-size:14px;color:var(--text)">' + prog.t + '</b></div><div class="s">' + prog.s + '</div></div>' +
+    '</div>';
+
+  h += '<div class="bar">' +
+    '<input type="search" id="iBus" placeholder="Buscar cliente…" value="' + esc(BUSCA) + '" style="min-width:220px">' +
+    '<select id="sFil"><option value="todos">Todos</option><option value="pend">Pendientes</option><option value="ok">Confirmaron</option><option value="atr">Con atrasados</option></select>' +
+    '<span class="sp"></span>' +
+    '<button class="btn sec" id="bXls">⬇ Exportar a Excel</button>' +
+    '<button class="btn gold" id="bRec"' + (pend ? '' : ' disabled') + '>💬 Recordar a los ' + pend + ' pendientes</button>' +
+    '</div>';
+
+  var lista = act.concat(D.clientes.filter(function (c) { return c.activo && c.empieza; })).filter(function (c) {
+    if (BUSCA && (c.empresa + ' ' + c.pila).toLowerCase().indexOf(BUSCA.toLowerCase()) < 0) return false;
+    if (FILTRO === 'pend') return !c.confirmado && !c.empieza;
+    if (FILTRO === 'ok') return !!c.confirmado;
+    if (FILTRO === 'atr') return c.atrasados.length > 0;
+    return true;
+  });
+  lista.sort(function (a, b) { return (a.confirmado ? 1 : 0) - (b.confirmado ? 1 : 0) || a.empresa.localeCompare(b.empresa); });
+
+  h += '<div class="card"><div class="tw"><table><thead><tr><th>Cliente</th><th>Tipo</th><th>Período ' + esc(D.periodo) + '</th><th>Atrasados</th><th>Último aviso</th><th></th></tr></thead><tbody>';
+  if (!lista.length) h += '<tr><td colspan="6" class="empty">No hay clientes para mostrar.</td></tr>';
+  lista.forEach(function (c) {
+    var est = c.empieza ? '<span class="tag gr">Empieza ' + esc(c.desde) + '</span>'
+      : c.confirmado ? '<span class="tag ok">✅ ' + esc(c.confirmado) + '</span>' : '<span class="tag pe">⏳ Pendiente</span>';
+    h += '<tr class="click" data-cod="' + c.codigo + '"><td><b>' + esc(c.empresa) + '</b><div class="sub">' + esc(c.pila) + '</div></td>' +
+      '<td>' + (c.tipo ? esc(c.tipo) : '<span class="tag at">Falta tipo</span>') + '</td><td>' + est + '</td>' +
+      '<td>' + (c.atrasados.length ? '<span class="tag at">' + esc(c.atrasados.join(', ')) + '</span>' : '—') + '</td>' +
+      '<td>' + esc(c.ultimoAviso || '—') + '</td>' +
+      '<td><div class="acts">' +
+      (c.wa && !c.confirmado && !c.empieza ? '<a class="btn sec sm" href="' + esc(c.wa) + '" target="_blank" title="Abrir WhatsApp con el recordatorio">💬</a>' : '') +
+      '<button class="btn sec sm" data-copy="' + esc(c.link) + '" title="Copiar link personal">🔗</button></div></td></tr>';
+    if (ABIERTO[c.codigo]) {
+      var it = c.items ? Object.keys(c.items).map(function (k) { return '<span><b>' + esc(nombreImp(c, k)) + ':</b> ' + esc(c.items[k]) + '</span>'; }).join('') : '<span style="border:0;color:var(--muted)">Todavía no confirmó este período.</span>';
+      h += '<tr class="det"><td colspan="6"><div class="items">' + it + '</div><div class="hint">Celular: ' + esc(c.celular || '—') + ' · Link: ' + esc(c.link) + '</div></td></tr>';
+    }
+  });
+  h += '</tbody></table></div></div>';
+  $('main').innerHTML = h;
+
+  $('sFil').value = FILTRO;
+  $('sFil').onchange = function () { FILTRO = this.value; vPeriodo(); };
+  $('iBus').oninput = function () { BUSCA = this.value; var p = this.selectionStart; vPeriodo(); var i = $('iBus'); i.focus(); i.setSelectionRange(p, p); };
+  $('bXls').onclick = exportar;
+  $('bRec').onclick = function () {
+    confirmar('Enviar recordatorio ahora', 'Se va a enviar el recordatorio a los <b>' + pend + '</b> clientes que todavía no confirmaron.' +
+      (D.ajustes.mac ? ' Salen por WhatsApp desde tu Mac en los próximos minutos.' : ' Te llegan los links de WhatsApp a tu mail.'), 'Enviar', function () {
+      cargando(true, 'Enviando…');
+      api({ a: 'enviarAhora' }).then(function (r) { toast(r.n + ' recordatorio(s) en camino.'); cargar(true); }).catch(function (e) { cargando(false); toast('No se pudo: ' + e.message); });
+    });
+  };
+  enlazarFilas();
+}
+
+function nombreImp(c, k) {
+  if (k !== 'Aportes') return k;
+  var a = (c.impuestos || []).filter(function (i) { return /caja|bps|aportes/i.test(i); })[0];
+  return a || 'Aportes';
+}
+
+function enlazarFilas() {
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.onclick = function (ev) {
+      ev.stopPropagation();
+      var t = b.dataset.copy;
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast('Link copiado'); }, function () {
+        var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('Link copiado');
+      });
+    };
+  });
+  document.querySelectorAll('a[target=_blank]').forEach(function (a) { a.onclick = function (ev) { ev.stopPropagation(); }; });
+  document.querySelectorAll('tr.click[data-cod]').forEach(function (tr) {
+    tr.onclick = function () { var k = tr.dataset.cod; ABIERTO[k] = !ABIERTO[k]; vPeriodo(); };
+  });
+}
+
+function progEstado() {
+  if (!D.ajustes.mac) return { c: '', t: 'Por mail', s: 'Los links de WhatsApp te llegan al mail. Activá el envío automático en Ajustes.' };
+  if (D.programaHace === null) return { c: 'bad', t: 'Programa no conectado', s: 'Instalá el programa de envío en tu Mac.' };
+  if (D.programaHace <= 20) return { c: 'ok', t: 'Activo', s: 'Última conexión: ' + esc(D.programa) };
+  return { c: 'warn', t: 'Sin conexión reciente', s: 'Última conexión: ' + esc(D.programa) + '. ¿La Mac está apagada?' };
+}
+
+function exportar() {
+  var filas = [['Cliente', 'Nombre de pila', 'Tipo', 'Celular', 'Email', 'Período ' + D.periodo, 'Confirmó', 'Atrasados', 'Último aviso', 'Link']];
+  D.clientes.filter(function (c) { return c.activo; }).forEach(function (c) {
+    filas.push([c.empresa, c.pila, c.tipo, c.celular, c.email, c.confirmado ? 'Confirmado' : (c.empieza ? 'Empieza ' + c.desde : 'Pendiente'),
+      c.confirmado, c.atrasados.join(' '), c.ultimoAviso, c.link]);
+  });
+  filas.push([]); filas.push(['Historial de confirmaciones']); filas.push(['Fecha', 'Cliente', 'Período', 'Detalle']);
+  D.historial.forEach(function (h) {
+    filas.push([h.fecha, h.empresa, h.periodo, Object.keys(h.items).map(function (k) { return k + ': ' + h.items[k]; }).join(' | ')]);
+  });
+  var csv = '\ufeff' + filas.map(function (r) { return r.map(function (v) { v = String(v == null ? '' : v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(';'); }).join('\r\n');
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'CDC Pagos ' + D.periodo.replace('/', '-') + '.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  toast('Archivo descargado: abrilo con Excel');
+}
+
+/* ---------------- CLIENTES ---------------- */
+var TIPOS = ['Profesional', 'No profesional', 'Escribano', 'IVA Mínimo', 'Régimen General'];
+function vClientes() {
+  var sinB = D.clientes.filter(function (c) { return c.activo && !c.bienvenida && c.celular; }).length;
+  var h = '<div class="bar"><input type="search" id="iBusC" placeholder="Buscar cliente…" value="' + esc(BUSCA) + '" style="min-width:220px">' +
+    '<span class="sp"></span>' +
+    '<button class="btn sec" id="bBien"' + (sinB ? '' : ' disabled') + '>👋 Enviar bienvenida a ' + sinB + ' nuevo(s)</button>' +
+    '<button class="btn" id="bNuevo">＋ Nuevo cliente</button></div>';
+  var lista = D.clientes.filter(function (c) { return !BUSCA || (c.empresa + ' ' + c.pila).toLowerCase().indexOf(BUSCA.toLowerCase()) >= 0; });
+  lista.sort(function (a, b) { return (b.activo ? 1 : 0) - (a.activo ? 1 : 0) || a.empresa.localeCompare(b.empresa); });
+  h += '<div class="card"><div class="tw"><table><thead><tr><th>Cliente</th><th>Tipo</th><th>Celular</th><th>Email</th><th>Cumpleaños</th><th>FDS desde</th><th>Bienvenida</th><th>Estado</th></tr></thead><tbody>';
+  lista.forEach(function (c) {
+    h += '<tr class="click" data-f="' + c.fila + '"><td><b>' + esc(c.empresa) + '</b><div class="sub">' + esc(c.pila) + '</div></td>' +
+      '<td>' + (c.tipo ? esc(c.tipo) : '<span class="tag at">Falta</span>') + '</td>' +
+      '<td>' + (c.celular ? esc(c.celular) : '<span class="tag at">Falta</span>') + '</td>' +
+      '<td>' + esc(c.email) + '</td><td>' + esc(c.cumple) + '</td><td>' + esc(c.fds || '—') + '</td>' +
+      '<td>' + (c.bienvenida ? esc(c.bienvenida) : '<span class="tag pe">Pendiente</span>') + '</td>' +
+      '<td>' + (c.activo ? '<span class="tag ok">Activo</span>' : '<span class="tag gr">Inactivo</span>') + '</td></tr>';
+  });
+  h += '</tbody></table></div></div><p class="hint">Tocá un cliente para editarlo. Para que deje de recibir avisos, marcalo como inactivo.</p>';
+  $('main').innerHTML = h;
+  $('iBusC').oninput = function () { BUSCA = this.value; var p = this.selectionStart; vClientes(); var i = $('iBusC'); i.focus(); i.setSelectionRange(p, p); };
+  $('bNuevo').onclick = function () { editarCliente(null); };
+  $('bBien').onclick = function () {
+    confirmar('Enviar bienvenidas', 'Se envía el link personal a <b>' + sinB + '</b> cliente(s) que todavía no lo recibieron. A los demás no les llega nada.', 'Enviar', function () {
+      cargando(true, 'Enviando…');
+      api({ a: 'bienvenidas' }).then(function (r) { toast(r.n + ' bienvenida(s) en camino.'); cargar(true); }).catch(function (e) { cargando(false); toast('No se pudo: ' + e.message); });
+    });
+  };
+  document.querySelectorAll('tr[data-f]').forEach(function (tr) {
+    tr.onclick = function () { editarCliente(D.clientes.filter(function (c) { return c.fila == tr.dataset.f; })[0]); };
+  });
+}
+
+function editarCliente(c) {
+  var n = !c; c = c || { empresa: '', pila: '', celular: '', email: '', cumple: '', tipo: '', fds: '', activo: true };
+  var opt = '<option value="">Elegí…</option>' + TIPOS.map(function (t) { return '<option' + (c.tipo === t ? ' selected' : '') + '>' + t + '</option>'; }).join('');
+  modal('<h3>' + (n ? 'Nuevo cliente' : 'Editar cliente') + '</h3><div class="grid">' +
+    '<label class="f" style="grid-column:1/-1">Nombre completo o empresa<input type="text" id="cE" value="' + esc(c.empresa) + '"></label>' +
+    '<label class="f">Nombre de pila<input type="text" id="cP" value="' + esc(c.pila) + '"></label>' +
+    '<label class="f">Celular<input type="text" id="cC" value="' + esc(c.celular) + '" placeholder="099123456"></label>' +
+    '<label class="f">Email<input type="text" id="cM" value="' + esc(c.email) + '"></label>' +
+    '<label class="f">Cumpleaños<input type="text" id="cB" value="' + esc(c.cumple) + '" placeholder="dd/mm/aaaa"></label>' +
+    '<label class="f">Tipo<select id="cT">' + opt + '</select></label>' +
+    '<label class="f">FDS desde<input type="text" id="cF" value="' + esc(c.fds) + '" placeholder="MM/AAAA (opcional)"></label>' +
+    '</div><label class="sw"><input type="checkbox" id="cA"' + (c.activo ? ' checked' : '') + '> Activo (recibe avisos y confirma pagos)</label>' +
+    '<div class="hint">El código y el link personal se generan solos.' + (n ? ' Empieza a confirmar desde el período del mes en que lo cargás.' : '') + '</div>' +
+    '<div class="err" id="cErr" style="display:none;margin-top:12px"></div>' +
+    '<div class="ft"><button class="btn sec" id="cX">Cancelar</button><button class="btn" id="cOk">Guardar</button></div>');
+  $('cX').onclick = cerrarModal;
+  $('cOk').onclick = function () {
+    var d = { fila: n ? 0 : c.fila, empresa: $('cE').value, pila: $('cP').value, celular: $('cC').value, email: $('cM').value,
+      cumple: $('cB').value, tipo: $('cT').value, fds: $('cF').value, activo: $('cA').checked };
+    var err = !d.empresa.trim() ? 'Falta el nombre.' : !d.tipo ? 'Elegí el tipo de cliente.' :
+      (d.fds && !/^\d{1,2}\/\d{4}$/.test(d.fds.trim())) ? 'FDS desde va en formato MM/AAAA, por ejemplo 03/2028.' :
+      (d.cumple && !/^\d{1,2}\/\d{1,2}(\/\d{4})?$/.test(d.cumple.trim())) ? 'Cumpleaños va como dd/mm/aaaa.' : '';
+    if (err) { $('cErr').textContent = err; $('cErr').style.display = 'block'; return; }
+    $('cOk').disabled = true; $('cOk').textContent = 'Guardando…';
+    api({ a: 'guardarCliente', cliente: d }).then(function () { cerrarModal(); toast(n ? 'Cliente agregado' : 'Cambios guardados'); cargar(true); })
+      .catch(function (e) { $('cOk').disabled = false; $('cOk').textContent = 'Guardar'; $('cErr').textContent = 'No se pudo guardar: ' + e.message; $('cErr').style.display = 'block'; });
+  };
+}
+
+/* ---------------- VENCIMIENTOS ---------------- */
+var VED = null;
+function vVenc() {
+  if (!VED) VED = D.vencimientos.map(function (v) { return { periodo: v.periodo, vence: v.vence }; });
+  var h = '<div class="box"><h3>Fechas de vencimiento</h3><p>Una fila por período. El período 12/2026 se confirma en enero, así que su vencimiento es una fecha de enero. Cargá todo el año de una vez y te olvidás.</p>';
+  h += '<div class="vrow" style="font-size:12px;font-weight:600;color:var(--muted)"><span>Período (MM/AAAA)</span><span>Vence (dd/mm/aaaa)</span><span></span></div>';
+  VED.forEach(function (v, i) {
+    h += '<div class="vrow"><input type="text" data-i="' + i + '" data-k="periodo" value="' + esc(v.periodo) + '" placeholder="01/2027">' +
+      '<input type="text" data-i="' + i + '" data-k="vence" value="' + esc(v.vence) + '" placeholder="dd/mm/aaaa"><button class="x" data-del="' + i + '" title="Quitar">×</button></div>';
+  });
+  h += '<div class="bar" style="margin-top:12px"><button class="btn sec" id="vAdd">＋ Agregar período</button><button class="btn sec" id="vAno">＋ Agregar los 12 meses siguientes</button><span class="sp"></span><button class="btn" id="vSave">Guardar fechas</button></div>' +
+    '<div class="err" id="vErr" style="display:none"></div></div>';
+  $('main').innerHTML = h;
+  document.querySelectorAll('.vrow input').forEach(function (inp) { inp.oninput = function () { VED[inp.dataset.i][inp.dataset.k] = inp.value; }; });
+  document.querySelectorAll('[data-del]').forEach(function (b) { b.onclick = function () { VED.splice(+b.dataset.del, 1); vVenc(); }; });
+  $('vAdd').onclick = function () { VED.push({ periodo: siguiente(ultimoPer()), vence: '' }); vVenc(); };
+  $('vAno').onclick = function () { var p = ultimoPer(); for (var i = 0; i < 12; i++) { p = siguiente(p); VED.push({ periodo: p, vence: '' }); } vVenc(); };
+  $('vSave').onclick = function () {
+    var malo = VED.filter(function (v) { return v.vence.trim() && (!/^\d{1,2}\/\d{4}$/.test(v.periodo.trim()) || !/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(v.vence.trim())); });
+    if (malo.length) { $('vErr').textContent = 'Revisá las filas: período como MM/AAAA y fecha como dd/mm/aaaa. Las filas sin fecha no se guardan.'; $('vErr').style.display = 'block'; return; }
+    var lista = VED.filter(function (v) { return v.periodo.trim() && v.vence.trim(); });
+    cargando(true, 'Guardando…');
+    api({ a: 'guardarVencimientos', lista: lista }).then(function () { VED = null; toast('Fechas guardadas'); cargar(true); })
+      .catch(function (e) { cargando(false); toast('No se pudo: ' + e.message); });
+  };
+}
+function ultimoPer() {
+  var ps = VED.map(function (v) { return v.periodo; }).filter(function (p) { return /^\d{1,2}\/\d{4}$/.test(p); })
+    .map(function (p) { var m = p.split('/'); return m[1] + '-' + ('0' + m[0]).slice(-2); }).sort();
+  if (ps.length) { var u = ps[ps.length - 1]; return u.slice(5) + '/' + u.slice(0, 4); }
+  var x = D.periodo.split('/'); var mm = +x[0] - 1, yy = +x[1]; if (mm < 1) { mm = 12; yy--; } return ('0' + mm).slice(-2) + '/' + yy;
+}
+function siguiente(p) { var m = p.split('/'); var mm = +m[0] + 1, yy = +m[1]; if (mm > 12) { mm = 1; yy++; } return ('0' + mm).slice(-2) + '/' + yy; }
+
+/* ---------------- HISTORIAL ---------------- */
+function vHist() {
+  var h = '<div class="bar"><input type="search" id="iBusH" placeholder="Buscar cliente o período…" value="' + esc(BUSCA) + '" style="min-width:240px"></div>';
+  var q = BUSCA.toLowerCase();
+  var lista = D.historial.filter(function (x) { return !q || (x.empresa + ' ' + x.periodo).toLowerCase().indexOf(q) >= 0; });
+  h += '<div class="box" style="padding:0"><div style="padding:16px 20px 6px"><h3>Confirmaciones</h3></div><div class="tw"><table><thead><tr><th>Fecha</th><th>Cliente</th><th>Período</th><th>Detalle</th></tr></thead><tbody>';
+  if (!lista.length) h += '<tr><td colspan="4" class="empty">Todavía no hay confirmaciones.</td></tr>';
+  lista.forEach(function (x) {
+    h += '<tr><td style="white-space:nowrap">' + esc(x.fecha) + '</td><td>' + esc(x.empresa) + '</td><td>' + esc(x.periodo) + '</td><td><div class="items">' +
+      Object.keys(x.items).map(function (k) { return '<span><b>' + esc(k) + ':</b> ' + esc(x.items[k]) + '</span>'; }).join('') + '</div></td></tr>';
+  });
+  h += '</tbody></table></div></div>';
+  var env = D.envios.filter(function (x) { return !q || x.empresa.toLowerCase().indexOf(q) >= 0; });
+  h += '<div class="box" style="padding:0"><div style="padding:16px 20px 6px"><h3>Avisos enviados</h3></div><div class="tw"><table><thead><tr><th>Fecha</th><th>Cliente</th><th>Tipo</th><th>Períodos</th><th>Estado</th></tr></thead><tbody>';
+  if (!env.length) h += '<tr><td colspan="5" class="empty">Todavía no se enviaron avisos.</td></tr>';
+  env.forEach(function (x) {
+    var cl = x.estado === 'Enviado' ? 'ok' : x.estado === 'En cola' ? 'pe' : /error/i.test(x.estado) ? 'at' : 'gr';
+    h += '<tr><td style="white-space:nowrap">' + esc(x.fecha) + '</td><td>' + esc(x.empresa) + '</td><td>' + esc(x.tipo) + '</td><td>' + esc(x.periodos || '—') + '</td><td><span class="tag ' + cl + '">' + esc(x.estado) + '</span></td></tr>';
+  });
+  h += '</tbody></table></div></div>';
+  $('main').innerHTML = h;
+  $('iBusH').oninput = function () { BUSCA = this.value; var p = this.selectionStart; vHist(); var i = $('iBusH'); i.focus(); i.setSelectionRange(p, p); };
+}
+
+/* ---------------- AJUSTES ---------------- */
+function vAjustes() {
+  var a = D.ajustes, prog = progEstado();
+  var h = '<div class="box"><h3>Avisos de vencimiento</h3><p>Se envían solo a quienes no confirmaron. Cada aviso sale una sola vez por período.</p><div class="grid">' +
+    '<label class="f">Aviso 1: días antes del vencimiento<input type="text" id="aD" value="' + esc(a.dias1) + '"></label>' +
+    '<label class="f">Aviso 1: hora (hh:mm)<input type="text" id="aH1" value="' + esc(a.hora1) + '"></label>' +
+    '<label class="f">Aviso 2 (día del vencimiento): hora<input type="text" id="aH2" value="' + esc(a.hora2) + '"></label></div>' +
+    '<label class="sw"><input type="checkbox" id="aAct"' + (D.avisosActivos ? ' checked' : '') + '> Avisos automáticos activados</label>' +
+    '<label class="sw"><input type="checkbox" id="aMac"' + (a.mac ? ' checked' : '') + '> Enviar los WhatsApp automáticamente desde mi Mac (si no, llegan los links a ' + esc(a.mail) + ')</label>' +
+    '<div class="bar" style="margin-top:8px"><span class="sp"></span><button class="btn" id="aSave">Guardar ajustes</button></div></div>';
+  h += '<div class="box"><h3>Programa de envío en tu Mac</h3><div class="estado"><span class="dot ' + prog.c + '"></span><b>' + prog.t + '</b></div><p style="margin-top:6px">' + prog.s +
+    '</p><p>Para que los WhatsApp salgan solos, la Mac tiene que estar prendida, con tu sesión abierta y WhatsApp vinculado. Si estaba apagada, los mensajes salen apenas la prendas.</p></div>';
+  h += '<div class="box"><h3>Próximos avisos</h3>' + (D.avisos.length ? D.avisos.map(function (x) { return '<div>' + (x.hecho ? '✓ ' : '• ') + esc(x.nombre) + ': ' + esc(x.cuando) + (x.hecho ? ' (ya enviado)' : '') + '</div>'; }).join('') :
+    '<p style="color:var(--bad)">Falta cargar el vencimiento de ' + esc(D.periodo) + ' en la pestaña Vencimientos.</p>') + '</div>';
+  $('main').innerHTML = h;
+  $('aSave').onclick = function () {
+    var d1 = $('aD').value.trim(), h1 = $('aH1').value.trim(), h2 = $('aH2').value.trim();
+    if (!/^\d{1,2}$/.test(d1) || !/^\d{1,2}:\d{2}$/.test(h1) || !/^\d{1,2}:\d{2}$/.test(h2)) { toast('Revisá: días con un número y horas como 13:00'); return; }
+    cargando(true, 'Guardando…');
+    api({ a: 'guardarAjustes', ajustes: { dias1: d1, hora1: h1, hora2: h2, mac: $('aMac').checked, activar: $('aAct').checked } })
+      .then(function () { toast('Ajustes guardados'); cargar(true); }).catch(function (e) { cargando(false); toast('No se pudo: ' + e.message); });
+  };
+}
+
+/* ---------------- ventanas ---------------- */
+function modal(html) { $('mIn').innerHTML = html; $('modal').classList.add('on'); }
+function cerrarModal() { $('modal').classList.remove('on'); }
+$('modal').onclick = function (e) { if (e.target === $('modal') && clave()) cerrarModal(); };
+function confirmar(titulo, texto, boton, fn) {
+  modal('<h3>' + titulo + '</h3><p style="margin:0;line-height:1.6">' + texto + '</p><div class="ft"><button class="btn sec" id="kX">Cancelar</button><button class="btn" id="kOk">' + boton + '</button></div>');
+  $('kX').onclick = cerrarModal;
+  $('kOk').onclick = function () { cerrarModal(); fn(); };
+}
+
+// Versión: el panel siempre es el último publicado; avisa cuando cambió
+fetch('/pago/app/version.json?' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
+  $('hVer').textContent = 'v' + v.version;
+  var antes = null; try { antes = localStorage.getItem('cdc_version'); localStorage.setItem('cdc_version', v.version); } catch (e) {}
+  if (antes && antes !== v.version) {
+    modal('<h3>PAYBot se actualizó a la versión ' + esc(v.version) + '</h3><p style="margin:0;line-height:1.6">' + esc(v.novedades || 'Mejoras generales.') +
+      '</p><div class="ft"><button class="btn" id="vOk">Entendido</button></div>');
+    $('vOk').onclick = cerrarModal;
+  }
+}).catch(function () {});
+
+cargar();
+setInterval(function () { if (!$('modal').classList.contains('on') && TAB === 'periodo') cargar(true); }, 120000);
+</script>
+</body>
+</html>
