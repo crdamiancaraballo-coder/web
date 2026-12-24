@@ -1191,7 +1191,7 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
 <script>
 (function(){
   // 👉 Dirección de la aplicación web de Google Apps Script (termina en /exec)
-  var API = "https://script.google.com/macros/s/AKfycbwr1s5aZwGK4HFjoXJFxkJgkKiZLC7912DkRiCtFo79DxdjnR4ij69eWTFSsMjqytQf/exec";
+  var API = "https://script.google.com/macros/s/AKfycbxyQJzEA6v_CXGo_dvGU65eF6MlkEcdDdeGQhxOvEzTovjXAuUZkHyLKPKkLZu7o-6Y/exec";
 
   var app = document.getElementById('app');
   var codigo = (new URLSearchParams(location.search).get('c') || '').trim().toUpperCase();
@@ -1214,7 +1214,7 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
 
   function cargar(){
     if(!codigo){ errorLink(); return; }
-    fetch(API + '?a=estado&c=' + encodeURIComponent(codigo))
+    fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({a:'estado', c:codigo})})
       .then(function(r){return r.json()})
       .then(function(d){
         if(!d || !d.ok){ errorLink(); return; }
