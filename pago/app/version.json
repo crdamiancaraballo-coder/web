@@ -1,1 +1,1 @@
-{"version":"1.0.1","novedades":"Vencimientos por tipo de cliente: cada grupo (Profesional, Escribano, No profesional, IVA Mínimo, Régimen General) usa su propia fecha y recibe sus avisos."}
+{"version":"1.0.2","novedades":"Vencimientos por tipo de cliente; IVA e IRPF bimestral (solo en períodos pares, con una línea para cada uno) y avisos con el primer vencimiento y las demás fechas."}

@@ -1199,7 +1199,7 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
   var TXT = {pague:'Pagué', no_pague:'No tuve que pagar'};
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function claveCol(imp){return /caja|bps|aportes/i.test(imp) ? 'Aportes' : imp}
+  function claveCol(imp){var b=imp.match(/^(IVA|IRPF) [a-z]+-[a-z]+$/); if(b) return b[1]; return /caja|bps|aportes/i.test(imp) ? 'Aportes' : imp}
   function arriba(){window.scrollTo({top:0,behavior:'smooth'})}
 
   function error(titulo, texto){

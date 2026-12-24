@@ -360,11 +360,11 @@ var VED = null;
 function vVenc() {
   var cols = D.columnasVenc;
   if (!VED) VED = D.vencimientos.map(function (v) { var f = {}; cols.forEach(function (c) { f[c] = v.fechas[c] || ''; }); return { periodo: v.periodo, fechas: f }; });
-  var h = '<div class="box"><h3>Fechas de vencimiento</h3><p>Una fila por período (el mes que se confirma). Cada cliente usa la fecha de su grupo: Profesional y Escribano → IVA e IRPF y FONASA (la Caja Notarial va con ellos); No profesional → además BPS; IVA Mínimo → IVA Mínimo y BPS; Régimen General → NO CEDE y BPS. Se toma la fecha más cercana. La Caja Profesional se completa sola con el último día del mes.</p>';
+  var h = '<div class="box"><h3>Fechas de vencimiento</h3><p>Una fila por período (el mes que se confirma). Cada cliente usa la fecha de su grupo: Profesional y Escribano → IVA e IRPF y FONASA (la Caja Notarial va con ellos); No profesional → además BPS; IVA Mínimo → IVA Mínimo y BPS; Régimen General → NO CEDE y BPS. Se toma la fecha más cercana. IVA e IRPF es bimestral: va solo en los períodos pares. La Caja Profesional se completa sola con el último día del mes.</p>';
   h += '<div class="tw"><table style="min-width:900px"><thead><tr><th>Período</th>' + cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '<th></th></tr></thead><tbody>';
   VED.forEach(function (v, i) {
     h += '<tr><td><input type="text" data-i="' + i + '" data-k="periodo" value="' + esc(v.periodo) + '" placeholder="01/2027" style="width:100px"></td>' +
-      cols.map(function (c) { var vacio = !v.fechas[c] && c !== 'Caja Profesional'; return '<td><input type="text" data-i="' + i + '" data-c="' + esc(c) + '" value="' + esc(v.fechas[c]) + '" placeholder="' + (c === 'Caja Profesional' ? 'automático' : 'dd/mm/aaaa') + '" style="width:118px' + (vacio ? ';background:#FFF2CC' : '') + '"></td>'; }).join('') +
+      cols.map(function (c) { var impar = c === 'IVA e IRPF' && (+String(v.periodo).split('/')[0]) % 2 === 1; var vacio = !v.fechas[c] && c !== 'Caja Profesional' && !impar; return '<td><input type="text" data-i="' + i + '" data-c="' + esc(c) + '" value="' + esc(v.fechas[c]) + '" placeholder="' + (c === 'Caja Profesional' ? 'automático' : impar ? 'no corresponde' : 'dd/mm/aaaa') + '" style="width:118px' + (vacio ? ';background:#FFF2CC' : '') + '"></td>'; }).join('') +
       '<td><button class="x" data-del="' + i + '" title="Quitar">×</button></td></tr>';
   });
   h += '</tbody></table></div>';
