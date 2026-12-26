@@ -45,6 +45,7 @@ td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:middle}
 tr.click{cursor:pointer}
 tr.click:hover td{background:#f8faff}
 td .sub{color:var(--muted);font-size:12px}
+.ck{width:18px;height:18px;cursor:pointer;accent-color:var(--navy-d)}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:50px;white-space:nowrap}
 .tag.ok{background:var(--okbg);color:var(--ok)}.tag.pe{background:var(--warnbg);color:var(--warn)}.tag.at{background:var(--badbg);color:var(--bad)}.tag.gr{background:var(--bg);color:var(--muted)}
 .acts{display:flex;gap:6px;justify-content:flex-end}
@@ -293,29 +294,49 @@ function exportar() {
 }
 
 /* ---------------- CLIENTES ---------------- */
+var SEL = {};   // clientes marcados para la bienvenida (por código)
 var TIPOS = ['Profesional', 'No profesional', 'Escribano', 'IVA Mínimo', 'Régimen General'];
 function vClientes() {
   var sinB = D.clientes.filter(function (c) { return c.activo && !c.bienvenida && c.celular; }).length;
+  var envBien = function (c) { return c.activo && c.celular && c.codigo; };
+  Object.keys(SEL).forEach(function (k) { if (!D.clientes.some(function (c) { return c.codigo === k && envBien(c); })) delete SEL[k]; });
+  var nSel = Object.keys(SEL).length;
   var h = '<div class="bar"><input type="search" id="iBusC" placeholder="Buscar cliente…" value="' + esc(BUSCA) + '" style="min-width:220px">' +
     '<span class="sp"></span>' +
-    '<button class="btn sec" id="bBien"' + (sinB ? '' : ' disabled') + '>👋 Enviar bienvenida a ' + sinB + ' nuevo(s)</button>' +
+    (nSel ? '<button class="btn sec" id="bNada">Desmarcar</button><button class="btn sec" id="bBien">👋 Enviar bienvenida a ' + nSel + ' seleccionado(s)</button>'
+      : '<button class="btn sec" id="bBien"' + (sinB ? '' : ' disabled') + '>👋 Enviar bienvenida a ' + sinB + ' nuevo(s)</button>') +
     '<button class="btn" id="bNuevo">＋ Nuevo cliente</button></div>';
   var lista = D.clientes.filter(function (c) { return !BUSCA || (c.empresa + ' ' + c.pila).toLowerCase().indexOf(BUSCA.toLowerCase()) >= 0; });
   lista.sort(function (a, b) { return (b.activo ? 1 : 0) - (a.activo ? 1 : 0) || a.empresa.localeCompare(b.empresa); });
-  h += '<div class="card"><div class="tw"><table><thead><tr><th>Cliente</th><th>Tipo</th><th>Celular</th><th>Email</th><th>Cumpleaños</th><th>FDS desde</th><th>Bienvenida</th><th>Estado</th></tr></thead><tbody>';
+  var marcables = lista.filter(envBien);
+  var todos = marcables.length && marcables.every(function (c) { return SEL[c.codigo]; });
+  h += '<div class="card"><div class="tw"><table><thead><tr><th style="width:34px"><input type="checkbox" class="ck" id="ckTodos" title="Marcar todos"' + (todos ? ' checked' : '') + '></th><th>Cliente</th><th>Tipo</th><th>Celular</th><th>Email</th><th>Cumpleaños</th><th>FDS desde</th><th>Bienvenida</th><th>Estado</th></tr></thead><tbody>';
   lista.forEach(function (c) {
-    h += '<tr class="click" data-f="' + c.fila + '"><td><b>' + esc(c.empresa) + '</b><div class="sub">' + esc(c.pila) + '</div></td>' +
+    h += '<tr class="click" data-f="' + c.fila + '"><td>' + (envBien(c) ? '<input type="checkbox" class="ck" data-k="' + esc(c.codigo) + '"' + (SEL[c.codigo] ? ' checked' : '') + '>' : '') + '</td><td><b>' + esc(c.empresa) + '</b><div class="sub">' + esc(c.pila) + '</div></td>' +
       '<td>' + (c.tipo ? esc(c.tipo) : '<span class="tag at">Falta</span>') + '</td>' +
       '<td>' + (c.celular ? esc(c.celular) : '<span class="tag at">Falta</span>') + '</td>' +
       '<td>' + esc(c.email) + '</td><td>' + esc(c.cumple) + '</td><td>' + esc(c.fds || '—') + '</td>' +
       '<td>' + (c.bienvenida ? esc(c.bienvenida) : '<span class="tag pe">Pendiente</span>') + '</td>' +
       '<td>' + (c.activo ? '<span class="tag ok">Activo</span>' : '<span class="tag gr">Inactivo</span>') + '</td></tr>';
   });
-  h += '</tbody></table></div></div><p class="hint">Tocá un cliente para editarlo. Para que deje de recibir avisos, marcalo como inactivo.</p>';
+  h += '</tbody></table></div></div><p class="hint">Tocá un cliente para editarlo. Para que deje de recibir avisos, marcalo como inactivo. Para mandarle la bienvenida a quien quieras (aunque ya la haya recibido), marcá su casilla; la de arriba marca a todos.</p>';
   $('main').innerHTML = h;
   $('iBusC').oninput = function () { BUSCA = this.value; var p = this.selectionStart; vClientes(); var i = $('iBusC'); i.focus(); i.setSelectionRange(p, p); };
   $('bNuevo').onclick = function () { editarCliente(null); };
-  $('bBien').onclick = function () {
+  document.querySelectorAll('input.ck[data-k]').forEach(function (ck) {
+    ck.onclick = function (e) { e.stopPropagation(); if (ck.checked) SEL[ck.dataset.k] = 1; else delete SEL[ck.dataset.k]; vClientes(); };
+  });
+  $('ckTodos').onclick = function () { var on = this.checked; marcables.forEach(function (c) { if (on) SEL[c.codigo] = 1; else delete SEL[c.codigo]; }); vClientes(); };
+  if ($('bNada')) $('bNada').onclick = function () { SEL = {}; vClientes(); };
+  if (nSel) $('bBien').onclick = function () {
+    var cods = Object.keys(SEL);
+    var ya = D.clientes.filter(function (c) { return SEL[c.codigo] && c.bienvenida; }).length;
+    confirmar('Enviar bienvenidas', 'Se envía el link personal a <b>' + cods.length + '</b> cliente(s) seleccionado(s)' + (ya ? ', incluidos <b>' + ya + '</b> que ya la habían recibido' : '') + '.', 'Enviar', function () {
+      cargando(true, 'Enviando…');
+      api({ a: 'bienvenidas', codigos: cods }).then(function (r) { SEL = {}; toast(r.n + ' bienvenida(s) en camino.'); cargar(true); }).catch(function (e) { cargando(false); toast('No se pudo: ' + e.message); });
+    });
+  };
+  else $('bBien').onclick = function () {
     confirmar('Enviar bienvenidas', 'Se envía el link personal a <b>' + sinB + '</b> cliente(s) que todavía no lo recibieron. A los demás no les llega nada.', 'Enviar', function () {
       cargando(true, 'Enviando…');
       api({ a: 'bienvenidas' }).then(function (r) { toast(r.n + ' bienvenida(s) en camino.'); cargar(true); }).catch(function (e) { cargando(false); toast('No se pudo: ' + e.message); });
