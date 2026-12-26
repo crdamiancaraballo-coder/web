@@ -1230,7 +1230,7 @@ footer{padding-top:32px!important;padding-bottom:32px!important}
     var k = per + '|' + imp;
     return '<div class="pg-row"><div class="pg-tax">'+esc(imp)+'</div><div class="pg-seg" data-k="'+esc(k)+'">'+
       '<button type="button" data-v="pague" aria-pressed="'+(val==='pague')+'">Pagué</button>'+
-      '<button type="button" class="alt" data-v="no_pague" aria-pressed="'+(val==='no_pague')+'">No tuve que pagar</button>'+
+      (imp === 'Honorarios' ? '' : '<button type="button" class="alt" data-v="no_pague" aria-pressed="'+(val==='no_pague')+'">No tuve que pagar</button>')+
       '</div></div>';
   }
 
